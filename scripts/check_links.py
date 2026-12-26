@@ -8,16 +8,28 @@ from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
+from unicodedata import category
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 
-from github_slugger import GithubSlugger
 from markdown_it import MarkdownIt
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKDOWN = MarkdownIt("commonmark").enable(["table", "strikethrough"])
+
+
+def heading_id(text, used):
+    """Build the GFM heading fragment and reserve it within this document."""
+    base = "".join("-" if char == " " else char for char in text.lower()
+                   if char in " -" or category(char) in {"Nd", "Pc"} or category(char)[0] in "LM")
+    candidate = base
+    suffix = 0
+    while candidate in used:
+        suffix += 1
+        candidate = f"{base}-{suffix}"
+    return candidate
 
 
 class HtmlReferences(HTMLParser):
@@ -43,7 +55,6 @@ def parse_markdown(path):
 
 def parse_markdown_text(text):
     html = HtmlReferences()
-    slugger = GithubSlugger()
     tokens = MARKDOWN.parse(text)
     anchors = set()
     links = []
@@ -56,7 +67,7 @@ def parse_markdown_text(text):
             text = "".join(child.content if child.type in ("text", "code_inline", "image")
                            else " " if child.type in ("softbreak", "hardbreak") else ""
                            for child in token.children)
-            anchors.add(slugger.slug(text))
+            anchors.add(heading_id(text, anchors))
         for child in token.children:
             if child.type == "html_inline":
                 html.feed(child.content)

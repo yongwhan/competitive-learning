@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from pypdf import PdfWriter
 from pypdf.annotations import Link
 
-from check_links import check_public_paths, local_error, parse_markdown, pdf_external_links, probe
+from check_links import check_public_paths, local_error, parse_markdown, parse_markdown_text, pdf_external_links, probe
 
 
 class LocalLinksTest(unittest.TestCase):
@@ -45,6 +45,11 @@ class LocalLinksTest(unittest.TestCase):
         self.assertIsNone(local_error(self.page, "#using-c-1", self.tracked))
         self.assertIsNone(local_error(self.page, "#custom", self.tracked))
         self.assertEqual(local_error(self.page, "#old", self.tracked), "missing Markdown heading or anchor")
+
+    def test_github_style_unicode_and_existing_suffixes(self):
+        text = "# Résumé · C++ 2–4 🧪\n# 안녕 世界\n# Item\n# Item-1\n# Item\n"
+        _, anchors = parse_markdown_text(text)
+        self.assertEqual(anchors, {"résumé--c-24-", "안녕-世界", "item", "item-1", "item-2"})
 
     def test_reference_style_link_and_encoded_directory(self):
         links, _ = parse_markdown(self.page)
