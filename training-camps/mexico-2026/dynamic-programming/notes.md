@@ -10,6 +10,8 @@ With F(0) = 0 and F(1) = 1, F(n) = F(n−1) + F(n−2). The recursion tree conta
 
 For n up to 10¹⁸ modulo 1,000,000,007, a linear scan is impractical. Multiplying the vector (F(k+1), F(k)) by the matrix with rows (1, 1) and (1, 0) advances the sequence one step. Raise that matrix to the n-th power by repeated squaring to transform (1, 0) to (F(n+1), F(n)). For n = 0 the identity matrix gives F(0) = 0. For positive n the iteration count is the number of bits in n. Reduce every product entry modulo 1,000,000,007. The sum of two products of reduced entries fits in signed 64-bit arithmetic.
 
+The [C++17 example](examples/matrix_fibonacci.cpp) reads one n and prints F(n) modulo 1,000,000,007. Its matrix and loop are the code shown in the slide.
+
 ## Tree DP · Slides 13–23
 
 Root the tree. The drawing shows disjoint child branches once the parent edge is removed. Work in postorder so every child's state is complete before combining it at its parent.
