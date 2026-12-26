@@ -43,6 +43,19 @@ An interval state stores the answer about the contiguous range [l, r]. Shorter i
 
 The first two table algorithms take O(n²) time and space. The splitting recurrence for k cuts takes O(k³) time and O(k²) space.
 
+### Run the palindrome examples
+
+Build the standalone [minimum insertions](examples/minimum_palindrome_insertions.cpp) and [substring count](examples/palindromic_substrings.cpp) programs from this activity directory:
+
+```sh
+c++ -std=c++17 -O2 -Wall -Wextra examples/minimum_palindrome_insertions.cpp -o minimum_palindrome_insertions
+c++ -std=c++17 -O2 -Wall -Wextra examples/palindromic_substrings.cpp -o palindromic_substrings
+printf 'mbadm\n' | ./minimum_palindrome_insertions
+printf 'ababa\n' | ./palindromic_substrings
+```
+
+The programs print `2` and `9`, respectively. Each reads one line, including any spaces, and a blank line prints `0`. The examples use quadratic tables, so start with short strings.
+
 ## Practice ladder · Slides 33–34
 
 Work through [Fibonacci Numbers](https://cses.fi/problemset/task/1722), [Tree Diameter](https://cses.fi/problemset/task/1131), [Tree Matching](https://cses.fi/problemset/task/1130), and [Removal Game](https://cses.fi/problemset/task/1097). [Slimes](https://atcoder.jp/contests/dp/tasks/dp_n) extends the ladder to interval splits and merge costs.
