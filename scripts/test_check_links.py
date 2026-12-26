@@ -1,5 +1,6 @@
 """Regression coverage for local fragments and archive link checks."""
 
+from datetime import date
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -10,7 +11,7 @@ from urllib.error import HTTPError
 from pypdf import PdfWriter
 from pypdf.annotations import Link
 
-from check_links import check_public_paths, local_error, parse_markdown, parse_markdown_text, pdf_external_links, probe
+from check_links import check_public_paths, confirmed_review, local_error, parse_markdown, parse_markdown_text, pdf_external_links, probe
 
 
 class LocalLinksTest(unittest.TestCase):
@@ -93,6 +94,16 @@ class ExternalLinksTest(unittest.TestCase):
             ) as opener:
                 self.assertEqual(probe(url), (expected, f"HTTP {status}"))
                 self.assertEqual(opener.call_count, 2)
+
+    def test_known_external_review_requires_current_date_and_matching_probe(self):
+        url = "https://example.com/"
+        entry = {"date": "2026-01-01", "probe": "HTTP 403", "learner_route": "Use the notes."}
+        reviews = {url: entry}
+        self.assertEqual(confirmed_review(url, "HTTP 403", reviews, date(2026, 1, 3)), entry)
+        self.assertIsNone(confirmed_review(url, "HTTP 500", reviews, date(2026, 1, 3)))
+        self.assertIsNone(confirmed_review(url, "HTTP 403", reviews, date(2026, 4, 2)))
+        self.assertIsNone(confirmed_review(url, "HTTP 403", reviews, date(2025, 12, 31)))
+        self.assertIsNone(confirmed_review("https://example.org", "HTTP 403", reviews, date(2026, 1, 3)))
 
     def test_inconsistent_missing_result_is_reviewed(self):
         url = "https://example.com/"

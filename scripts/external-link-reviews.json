@@ -1,0 +1,17 @@
+{
+  "https://codeforces.com/group/lfDmo9iEr5": {
+    "date": "2026-12-26",
+    "probe": "HTTP 403",
+    "learner_route": "Use the signed-out Session 1 route in problem-sets/README.md."
+  },
+  "https://en.cppreference.com/w/cpp/types/numeric_limits": {
+    "date": "2026-12-26",
+    "probe": "HTTP 403",
+    "learner_route": "The legacy URL redirected to the current cppreference article in the signed-out browser."
+  },
+  "https://en.cppreference.com/cpp/types/numeric_limits": {
+    "date": "2026-12-26",
+    "probe": "HTTP 403",
+    "learner_route": "The current article opened in the signed-out browser. The Session 1 notes explain the relevant functions."
+  }
+}
