@@ -19,3 +19,5 @@ This archive contains materials from my Columbia teaching, Science Honors Progra
 [Algorithm reference](https://github.com/yongwhan/competitive-programming-library) · [Practice solutions](https://github.com/yongwhan/competitive-programming-solutions) · [Teaching website](https://www.yongwhan.io/teaching)
 
 [Report a material correction](CONTRIBUTING.md). Original teaching materials use CC BY 4.0 and original code uses MIT. See the [asset-by-asset reuse guide](RIGHTS.md) for license scope, attribution, and third-party terms. The public PDF paths are stable.
+
+[Teaching releases and edition notes](RELEASES.md).
