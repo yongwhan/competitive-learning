@@ -13,7 +13,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r scripts/requirements.txt
 git add path/to/changed-markdown.md
-python scripts/check_links.py
+python scripts/check_archive.py
 python scripts/check_examples.py
 python -m unittest discover -s scripts -p 'test_check_links.py'
 ```
@@ -42,7 +42,7 @@ Each collection has a complete editable Markdown manuscript named `deck.md`. Edi
    docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
      -v "$PWD:/repo" competitive-learning-slides scripts/build_slides.py
    docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
-     -v "$PWD:/repo" competitive-learning-slides scripts/check_accessible_slides.py
+     -v "$PWD:/repo" competitive-learning-slides scripts/check_archive.py --pdfs
    ```
 
 4. Review the rendered pages and the spoken order implied by the PDF tags. Check that every diagram's alt text matches the figure. The verification job compares PDF structure-tree text and figure alternatives with the source on every slide and runs veraPDF's PDF/UA-1 validation. It also checks the pre-rebuild bookmarks and page links. Repeat the [screen-reader review](ACCESSIBILITY.md) on changed slides.
@@ -50,4 +50,4 @@ Each collection has a complete editable Markdown manuscript named `deck.md`. Edi
 
 The slide image pins the Python base, Python requirements, and dated Debian package archive. Update the archive date deliberately with the image dependencies and rebuild all five decks before committing a toolchain refresh.
 
-The renderer needs no Git history to build the PDFs. To check compatibility with the previously published decks, pass `--preserve-from 0807d38c44e5d66f0ba436d44bde619d293867da` to the verifier from a clone containing that commit. For general link regressions on the old repository paths, use `scripts/check_links.py --preserve-from` with the same commit.
+The renderer needs no Git history to build the PDFs. The archive checks use the same baseline commits locally and in CI. If you are in a shallow clone, fetch enough history to include the commits listed in [the archive check](scripts/check_archive.py).
