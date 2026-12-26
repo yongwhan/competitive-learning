@@ -26,3 +26,18 @@ With four vertices and edges `0 2` and `1 3`, the answer is `2`. Use slug `reach
 Read a count from 1 through 18, a target, and that many nonnegative weights. Print the number of index subsets whose weights add up to the target. An empty subset qualifies when the target is zero. Equal weights at different positions are distinct choices. The weights and target are at most 10⁹.
 
 For weights `1 1 2` and target `2`, the answer is `2`. Use slug `boxes`. [Input/output fixtures](boxes.json)
+
+## Dynamic programming · Four workshop blocks
+
+Use the following tasks for each block. Write a solution or trace it first. Use the companion notes to check the state and the [workshop answer key](../../training-camps/mexico-2026/dynamic-programming/answers.md) or the linked reference to check your approach.
+
+| Block | Task and input | Checker slug | Reference |
+| --- | --- | --- | --- |
+| Sequence | Read one n, 0 ≤ n ≤ 10¹⁸. Print F(n) modulo 1,000,000,007, with F(0) = 0 and F(1) = 1. | [`dp-sequence`](dp-sequence.json) | [Matrix Fibonacci](../../training-camps/mexico-2026/dynamic-programming/examples/matrix_fibonacci.cpp) |
+| Tree | Read n from 1 through 200,000, followed by n − 1 undirected edges of a tree on labels 1 through n. Print its diameter in edges. | [`dp-tree`](dp-tree.json) | [Tree diameter](../../training-camps/mexico-2026/dynamic-programming/examples/tree_diameter.cpp) |
+| Interval | Read one line of at most 2,000 ASCII characters, including any spaces. Print how many positional substrings are palindromes. A blank line has zero. | [`dp-palindromes`](dp-palindromes.json) | [Palindrome counter](../../training-camps/mexico-2026/dynamic-programming/examples/palindromic_substrings.cpp) |
+| Split | Read a stick length from 1 through 10⁹, a cut count from 0 through 300, then the strictly increasing interior cuts. Print the minimum total cost when each cut costs its current piece's length. | [`dp-stick`](dp-stick.json) | [Cutting sticks](../../training-camps/mexico-2026/dynamic-programming/examples/cutting_sticks.cpp) |
+
+## Contest 4 · A–L
+
+The [signed-out Contest 4 index](../../training-camps/mexico-2026/contest-04/local-practice.md) maps all twelve original judge tasks to local skill exercises. Pick a checker slug there and run it with the same command as the SHP exercises.

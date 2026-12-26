@@ -2,7 +2,7 @@
 
 Try the judge task before revealing its hint or consulting the reference. For each problem, write a small test and justify the running time. For longer sequences, use [ICPC University’s practice index](https://u.icpc.global/problems/) and [mapped starter set](https://u.icpc.global/problems/starter-set/).
 
-For offline feedback on your own executable, try the [three local SHP practice exercises](local/).
+For offline feedback on your own executable, try the [local practice checker](local/) for SHP and the DP workshop, or the [signed-out Contest 4 exercises](../training-camps/mexico-2026/contest-04/local-practice.md).
 
 ## Session 1: Complexity and basic I/O
 
