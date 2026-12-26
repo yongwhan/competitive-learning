@@ -30,9 +30,13 @@ Let S be the total array sum. Deleting positions i and j leaves a value in [x, y
 
 ## G. Cool Partition
 
+[C++17 reference](examples/cool_partition.cpp) using the original judge input format.
+
 Track the distinct values in the prefix and in the current segment. When the two sets become equal, close the segment and clear the segment's set. To justify the earliest legal cut, take an optimal partition whose first cut is later. Move the skipped tail into its following segment. That segment already contains every value from the original first segment, so its set stays unchanged. The shortened first segment contains all previously required values, and any value it contains still appears in the following segment. If the last suffix cannot close, merge it into the preceding segment. Time O(n log n) with ordered sets or O(n) using value-indexed marks and counts.
 
 ## H. Digital string maximization
+
+[C++17 reference](examples/digital_string_maximization.cpp) using the original judge input format.
 
 Fix the result from left to right. A digit d at j can reach i with score d − (j − i) by moving left directly, paying one per adjacent swap. Any path that gets it there pays at least that much. Only j ≤ i + 9 can matter. Choose the highest nonnegative score, then apply the actual swaps and decrements.
 
@@ -48,6 +52,8 @@ Set the common row and column sum to zero. Track row and column sums over the cu
 
 ## K. Three Strings
 
+[C++17 reference](examples/three_strings.cpp) using the original judge input format.
+
 For strings a and b of lengths m and n, define dp[i][j] as the minimum mismatches against the first i + j characters of c after consuming i from a and j from b. Fill the table with infinity (m + n + 1 suffices), then set dp[0][0] = 0.
 
 Visit i = 0..m and j = 0..n in increasing order. From a reachable state, compare the next source character with c[i+j] using zero-based indexing.
@@ -58,5 +64,7 @@ Visit i = 0..m and j = 0..n in increasing order. From a reachable state, compare
 When both strings are exhausted, neither transition runs. Every interleaving ends with a character from exactly one of the two sources, so the transitions cover every possibility. The answer is dp[m][n]. Time O(mn) for nonempty inputs, space O(mn), or O(n) with rolling rows.
 
 ## L. Tree Jumps
+
+[C++17 reference](examples/tree_jumps.cpp) using the original judge input format.
 
 Let dp[v] count legal jump sequences ending at v, and let T[d] sum dp over vertices at depth d. The root and each child have count 1. At depth d ≥ 2, the only forbidden predecessor at depth d − 1 is v's parent, so dp[v] = T[d−1] − dp[parent[v]] modulo 998244353. Process depths in order, normalize the subtraction, and sum dp over all vertices. Time and space are O(n).
