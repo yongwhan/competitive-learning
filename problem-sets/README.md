@@ -69,6 +69,10 @@ The CSES statements below are public while signed out. You can work through the 
 
 </details>
 
+### Signed-out Session 3 warm-up
+
+Start with [Two Boxes](local/#session-3--two-boxes), an original exercise with local fixtures. On the first sample, list the subsets before writing the enumeration loop. If you want a public judge statement next, open [CSES Creating Strings](https://cses.fi/problemset/task/1622). Read the statement and run samples locally. Sign in to submit.
+
 ## Dynamic programming
 
 | Problem | Focus | Reference |
