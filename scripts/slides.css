@@ -56,8 +56,6 @@ img {
 }
 
 img[src$=".svg"] { width: 78%; max-height: 205pt; object-position: left center; }
-img[src$="instructor.jpg"] { max-height: 105pt; }
-img[src$="camp-group.jpg"] { max-height: 250pt; }
 
 table {
   border-collapse: collapse;

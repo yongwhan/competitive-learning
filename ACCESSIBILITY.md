@@ -4,7 +4,7 @@ The published decks are tagged PDFs. The editable Markdown and figures are linke
 
 ## Results
 
-Tested with Orca 46.1, Firefox 162.0.1, and PDF.js 6.5.438 on Ubuntu. A page-by-page pass through the viewer’s accessibility tree found all 147 slide headings in page order and all 14 image descriptions. The export checker independently compared the tag order with the source on every slide. It also confirmed the original page numbers, named destinations, and outbound links.
+The screen-reader audit covered the edition before the two archived photos were replaced with selectable text. Tested with Orca 46.1, Firefox 162.0.1, and PDF.js 6.5.438 on Ubuntu. A page-by-page pass through the viewer’s accessibility tree found all 147 slide headings in page order and all 14 image descriptions. The export checker independently compared the tag order with the source on every slide. It also confirmed the original page numbers, named destinations, and outbound links.
 
 | Deck | Slides | Representative pages reviewed |
 | --- | ---: | --- |
@@ -17,6 +17,8 @@ Tested with Orca 46.1, Firefox 162.0.1, and PDF.js 6.5.438 on Ubuntu. A page-by-
 Four cover headings wrapped across lines and lost a word boundary when read by the viewer. The rebuilt covers fit their complete titles on one line. The palindrome grid now uses a tagged table, and both it and the contest map expose row and column headers. Code fences with an explicit language now export with a PDF Code tag. The palindrome and interleaving slides give the transitions in prose, and the queens sample spells out its reserved squares. The two bubble-sort alternatives now give the full starting and final sequences and describe the swaps.
 
 These results cover the tested viewer and screen-reader combination. The page-by-page pass covered the exposed structure. Keyboard page jumps exercised all five decks. The Orca speech log was sampled to check what is announced during navigation and reading.
+
+In the current edition, SHP Session 1 page 3 introduces the instructor in text and Contest 4 page 16 thanks participants and instructors in text. The current PDF structure checks cover 147 slides and 12 instructional figures.
 
 ## How to repeat the review
 

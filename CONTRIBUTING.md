@@ -2,7 +2,7 @@
 
 Open a [GitHub issue](https://github.com/yongwhan/competitive-learning/issues/new) for a broken link, a suspected error, or a teaching note. Name the course or workshop, give the slide or page number if applicable, and describe the correction or where students got stuck.
 
-For a change to the ICPC curriculum or mapped problems, use [ICPC University’s resource feedback channel](https://u.icpc.global/). Include attribution and publication permission before submitting new third-party material. When adding or revising an asset, update the [reuse inventory](RIGHTS.md) with the source, current reuse status, and any separately credited components. List permission only when its scope is documented.
+For a change to the ICPC curriculum or mapped problems, use [ICPC University’s resource feedback channel](https://u.icpc.global/). Include attribution and publication permission before submitting new third-party material. When adding or revising an asset, update the [reuse inventory](RIGHTS.md) with the source, current reuse status, and any separately credited components. Identify which parts fall under the repository’s teaching or code license and record the separate terms for any third-party asset.
 
 ## Run the checks
 
@@ -34,7 +34,7 @@ A separate weekly [external link workflow](.github/workflows/external-links.yml)
 Each collection has a complete editable Markdown manuscript named `deck.md`. Edit the text or the individual SVG diagrams in its `figures/` directory. The original authoring files were not in the repository. The five manuscripts are reconstructions of the published slides, with chart descriptions, editable text in place of statement screenshots, and individual figure assets. The old `slides.json` files preserve the archived replacement recipes and legacy downloads.
 
 1. Start each slide with a Markdown `#` heading. Separate slides with `<!-- slide -->` on its own line. Use true lists and tables for structured material.
-2. Use Markdown image alt text that conveys the figure's instructional meaning. Add a nearby text explanation when a short description cannot carry all the information. Photographs are replaceable image assets. Code snippets pulled from a lesson's `examples/` directory use a `<!-- snippet {...} -->` directive. Label code fences with `cpp`, `sh`, `bat`, or `pseudocode`. Use a Markdown table for data that depends on row and column position. Put `<!-- row headers -->` on its own line before a slide’s table when its first column identifies each row.
+2. Use Markdown image alt text that conveys the figure's instructional meaning. Add a nearby text explanation when a short description cannot carry all the information. Use editable slide text for the instructor and camp acknowledgments. The two former photo paths serve JPEG previews of their corresponding text slides. Code snippets pulled from a lesson's `examples/` directory use a `<!-- snippet {...} -->` directive. Label code fences with `cpp`, `sh`, `bat`, or `pseudocode`. Use a Markdown table for data that depends on row and column position. Put `<!-- row headers -->` on its own line before a slide’s table when its first column identifies each row.
 3. From the repository root, rebuild and verify the tagged PDFs:
 
    ```sh
