@@ -1,6 +1,6 @@
 # Science Honors Program · Fall 2026
 
-Introduction to algorithms, taught by Christian Yongwhan Lim. If C++ is new to you, start with the [compiler setup and Hello World](session-01/README.md#build-a-portable-c17-program--slides-3550).
+Introduction to algorithms, taught by Christian Yongwhan Lim. If C++ is new to you, try the [first-session walkthrough](start-here.md) or start with the [compiler setup and Hello World](session-01/README.md#build-a-portable-c17-program--slides-3550).
 
 | Date | Session | Self-study | Slides |
 | --- | --- | --- | --- |

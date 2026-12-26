@@ -2,7 +2,7 @@
 
 This archive contains materials from my Columbia teaching, Science Honors Program sessions, and Training Camp México. For a full training sequence, use [ICPC University](https://u.icpc.global/).
 
-- **New to C++?** Build Hello World and run the sorting example in the [SHP Session 1 self-study guide](courses/science-honors-program/fall-2026/session-01/self-study.md).
+- **New to C++?** [Start learning without an account](courses/science-honors-program/fall-2026/start-here.md). Build a known example, then check your first solution.
 - **Running team practice?** Use the [two-hour dynamic programming workshop](training-camps/mexico-2026/dynamic-programming/) with timed tasks and a review rubric.
 - **Studying DP solo?** Use the [self-study workshop](training-camps/mexico-2026/dynamic-programming/self-study.md) and check your work against its answer key.
 - **Practicing without an account?** Use the [local exercises and checker](problem-sets/local/) for SHP, dynamic programming, or Contest 4.
