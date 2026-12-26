@@ -41,4 +41,10 @@ Save the program as `hello.cpp`. From the same directory, run one of these comma
 
 Use standard headers such as `<iostream>` for streams and `<vector>` for vectors. The GNU libstdc++ convenience header `<bits/stdc++.h>` and the GNU policy-based data structures under `<ext/pb_ds/>` depend on the judge's toolchain.
 
+## Integer and floating-point limits · Slides 38–45
+
+A 32-bit unsigned integer has maximum 2³² − 1, or 4,294,967,295. For a particular C++ type, get the actual range with `std::numeric_limits<T>::lowest()` and `max()` from `<limits>`. For a floating-point type, `min()` is the smallest positive normal value. See [std::numeric_limits](https://en.cppreference.com/w/cpp/types/numeric_limits) for precision and other properties.
+
+C++ measures `sizeof` in bytes. Read `CHAR_BIT` from `<climits>` to get bits per byte. A `char` occupies one byte, while a Unicode code point can span several bytes in a UTF-8 string.
+
 [Practice for Session 1](../../../../problem-sets/#session-1-complexity-and-basic-io)

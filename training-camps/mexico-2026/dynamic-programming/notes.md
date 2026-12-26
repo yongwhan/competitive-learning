@@ -8,17 +8,30 @@ For every problem, define the state and its boundaries, name the transitions, ch
 
 With F(0) = 0 and F(1) = 1, F(n) = F(n−1) + F(n−2). The recursion tree contains repeated labels. Memoization collapses identical labels to one node, yielding O(n) time and space. Tabulation evaluates states in increasing n. If the only answer needed is F(n), keep two consecutive values and use O(1) auxiliary space.
 
-For n up to 10¹⁸ modulo an integer, a linear scan is impractical. Multiplying the vector (F(k+1), F(k)) by the matrix with rows (1, 1) and (1, 0) advances the sequence one step. Raise that matrix to the n-th power by repeated squaring to transform (1, 0) to (F(n+1), F(n)). Each iteration halves the remaining exponent, so there are O(log n) constant-size matrix products. Take the modulus at each multiplication and choose arithmetic wide enough for the product.
+For n up to 10¹⁸ modulo 1,000,000,007, a linear scan is impractical. Multiplying the vector (F(k+1), F(k)) by the matrix with rows (1, 1) and (1, 0) advances the sequence one step. Raise that matrix to the n-th power by repeated squaring to transform (1, 0) to (F(n+1), F(n)). For n = 0 the identity matrix gives F(0) = 0. For positive n the iteration count is the number of bits in n. Reduce every product entry modulo 1,000,000,007. The sum of two products of reduced entries fits in signed 64-bit arithmetic.
 
 ## Tree DP · Slides 13–23
 
 Root the tree. The drawing shows disjoint child branches once the parent edge is removed. Work in postorder so every child's state is complete before combining it at its parent.
 
 - **Diameter.** A leaf's downward height is zero. At v, keep the largest two values of 1 + height[child], using zero for missing branches. The best path whose highest point is v has length equal to their sum. The answer is the maximum over vertices.
-- **Connected sets containing the root.** For every child u, either take nothing or take a connected set containing u. Thus dp[v] is the product of (1 + dp[u]) over children, with empty product 1. Reduce modulo M. The answer is dp[root].
+- **Connected sets containing the root.** For every child u, either take nothing or take a connected set containing u. Thus dp[v] is the product of (1 + dp[u]) over children, with empty product 1. Reduce modulo a positive M. Initialize a leaf to 1 mod M, which is 0 when M is 1. The answer is dp[root]. Products of reduced terms fit in signed 64-bit arithmetic when M ≤ 1,000,000,007.
 - **Maximum independent set.** If taking v, every child must be skipped. If skipping v, choose the better state for every child. For a leaf, take = 1 and skip = 0. Take the greater root state. Tree matching in the practice ladder is a related problem with states involving edges.
 
-Each recurrence takes O(n) time in total. For a chain of up to 200,000 vertices, prefer an explicit stack and reverse parent-before-child order over deep recursion.
+Each recurrence takes O(n) time. A parent-first traversal records each node before its children. Reading that order backward guarantees that each child state is ready before its parent needs it, even on a 200,000-vertex chain.
+
+### Run the iterative tree diameter example
+
+The [standalone C++17 program](examples/tree_diameter.cpp) uses the [CSES Tree Diameter input format](https://cses.fi/problemset/task/1131). Read n and n−1 undirected edges, with vertices numbered from 1 to n. The output is the diameter measured in edges.
+
+From this activity directory:
+
+```sh
+c++ -std=c++17 -O2 -Wall -Wextra examples/tree_diameter.cpp -o tree_diameter
+printf '5\n1 2\n1 3\n3 4\n3 5\n' | ./tree_diameter
+```
+
+The sample prints `3`. A single vertex prints `0`. The example check also generates the chain `1–2–…–200000` and requires `199999`. The program uses O(n) time and O(n) auxiliary space for the parent, order, and height arrays. When combining children, compare the new leg with the best earlier leg before updating the best, so both legs come from different branches.
 
 ## Interval DP · Slides 24–32
 

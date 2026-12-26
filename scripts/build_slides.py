@@ -70,8 +70,9 @@ def render(page, description, number, total, label, examples):
             paragraph(block["text"], "Helvetica-Bold", 15, accent, block.get("url"))
         else:
             lines = example_lines(block, examples) if "example" in block else block["code"].splitlines()
-            font = 14 * scale
-            leading = 17 * scale
+            size = block.get("font_size", 14)
+            font = size * scale
+            leading = (size + 3) * scale
             if any(stringWidth(line, "Courier", font) > available - 26 * scale for line in lines):
                 raise ValueError(f"Code exceeds slide width: {description['title']}")
             used = (len(lines) + 1) * leading

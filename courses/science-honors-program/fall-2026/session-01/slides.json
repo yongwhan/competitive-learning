@@ -2,6 +2,23 @@
   "pdf": "Fall 2026 SHP_ Introduction to Algorithms_ Session 1.pdf",
   "label": "SHP / SESSION 1 / CHRISTIAN YONGWHAN LIM",
   "pages": {
+    "7": {
+      "title": "Time, total space, and auxiliary space",
+      "blocks": [
+        "Time complexity describes how the number of operations grows as the input size increases.",
+        "Total space includes the input and any extra memory used by the program. Auxiliary space counts the extra memory, including active function calls.",
+        "For example, summing a vector already in memory uses Theta(n) time and Theta(1) auxiliary space. The vector itself takes Theta(n) space."
+      ]
+    },
+    "8": {
+      "title": "Big O, Big Omega, and Big Theta",
+      "blocks": [
+        "For nonnegative cost functions f and g, compare their growth once n is large enough.",
+        "O(g(n)): f(n) <= C * g(n) for some C > 0 and all n >= n0.",
+        "Omega(g(n)): f(n) >= c * g(n) for some c > 0 and all n >= n0.",
+        "Theta(g(n)): both bounds hold, possibly with different positive constants."
+      ]
+    },
     "17": {
       "title": "Fibonacci by tabulation",
       "blocks": [
@@ -50,6 +67,62 @@
           "text": "Public warm-up, core, and stretch problems",
           "url": "https://github.com/yongwhan/competitive-learning/tree/main/problem-sets"
         }
+      ]
+    },
+    "35": {
+      "title": "C++ references for practice",
+      "blocks": [
+        "Use standard library headers for portable code. The convenience header <bits/stdc++.h> is specific to GNU libstdc++.",
+        {
+          "text": "C++ Tricks by HosseinYousefi",
+          "url": "https://codeforces.com/blog/entry/15643"
+        },
+        {
+          "text": "C++ tips and tricks by Golovanov399",
+          "url": "https://codeforces.com/blog/entry/74684"
+        },
+        {
+          "text": "Some Tips for Coding in C++ in Competitive Programming by Nea1",
+          "url": "https://cp-cpptips.netlify.app/"
+        }
+      ],
+      "drop_links": true
+    },
+    "38": {
+      "title": "Integers and bytes",
+      "blocks": [
+        "int stores whole numbers. Its range depends on the implementation, so use <limits> to check it on your compiler.",
+        "sizeof(int) measures storage in bytes. CHAR_BIT from <climits> gives bits per byte: at least eight, and usually eight.",
+        "When a fixed width matters, use a type from <cstdint>, such as std::int32_t when it is available."
+      ]
+    },
+    "42": {
+      "title": "Characters and encodings",
+      "blocks": [
+        "A char occupies exactly one C++ byte. Use single quotes for a character literal such as 'A' or '7'.",
+        "Text can use multiple bytes for one Unicode code point. In UTF-8, a code point uses one to four bytes.",
+        "Counting char values in a UTF-8 std::string counts bytes. A code point and a user-perceived character can also differ."
+      ]
+    },
+    "44": {
+      "title": "Integer limits in C++",
+      "blocks": [
+        "A 32-bit unsigned integer ranges from 0 to 2^32 - 1 = 4,294,967,295. Common 32-bit signed integers range from -2,147,483,648 to 2,147,483,647.",
+        "The range of int and long depends on the implementation. Query the type you actually use.",
+        {
+          "code": "#include <limits>\nusing IntLimits = std::numeric_limits<int>;\nconstexpr auto smallest = IntLimits::lowest();\nconstexpr auto largest = IntLimits::max();"
+        },
+        "For unsigned types, lowest() is zero. digits counts value bits and excludes the sign bit."
+      ]
+    },
+    "45": {
+      "title": "Floating-point limits in C++",
+      "blocks": [
+        "For IEEE binary32 and binary64, digits10 is 6 and 15, respectively. The floating-point formats used by C++ types depend on the implementation.",
+        {
+          "code": "#include <limits>\nusing Limits = std::numeric_limits<double>;\nconstexpr auto digits = Limits::digits10;\nconstexpr auto most_negative = Limits::lowest();\nconstexpr auto largest = Limits::max();"
+        },
+        "For floating-point types, min() is the smallest positive normal value. Use lowest() for the most negative finite value."
       ]
     },
     "47": {

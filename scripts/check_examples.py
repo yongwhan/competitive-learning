@@ -30,6 +30,10 @@ def palindromic_squares(base):
     return "".join(f"{n} {square}\n" for n, square in pairs if square == square[::-1])
 
 
+def chain_tree_input(nodes):
+    return f"{nodes}\n" + "".join(f"{v} {v + 1}\n" for v in range(1, nodes))
+
+
 CASES = {
     shp_example(1, "bubble_sort"): [
         ("5\n3 -1 3 0 -8\n", "-8 -1 0 3 3\n"),
@@ -52,6 +56,13 @@ CASES = {
     shp_example(3, "palindromic_squares"): [(f"{b}\n", palindromic_squares(b)) for b in (2, 10, 20)],
     shp_example(3, "maximum_multiple_sum"): [
         ("99\n" + "".join(f"{n}\n" for n in range(2, 101)), "2\n3\n" + "2\n" * 97),
+    ],
+    Path("training-camps/mexico-2026/dynamic-programming/examples/tree_diameter.cpp"): [
+        ("1\n", "0\n"),
+        ("2\n1 2\n", "1\n"),
+        ("5\n1 2\n1 3\n3 4\n3 5\n", "3\n"),
+        ("7\n1 2\n2 3\n3 4\n2 5\n5 6\n2 7\n", "4\n"),
+        (chain_tree_input(200_000), "199999\n"),
     ],
 }
 

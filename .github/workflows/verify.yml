@@ -29,7 +29,7 @@ jobs:
       - if: matrix.compiler == 'g++'
         run: |
           python -m pip install -r scripts/requirements-slides.txt
-          python scripts/check_links.py --preserve-from 66d9f40d6054555c5c8ff365f662d4de156df68b
+          python scripts/check_links.py --preserve-from b1e1c6ce844d2808e4344ec3f80b127859ccf539
           python scripts/sync_legacy_files.py --check
           python -m unittest discover -s scripts -p 'test_*.py'
           python scripts/build_slides.py
