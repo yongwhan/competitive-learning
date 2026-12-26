@@ -18,7 +18,7 @@ python scripts/check_examples.py
 python -m unittest discover -s scripts -p 'test_check_links.py'
 ```
 
-Stage new Markdown or PDF paths before running the checker, which reads the Git index to find files. Use `CXX=clang++` or `CXX=g++` to choose a compiler. Examples are single-file programs. Build one with `c++ -std=c++17 courses/science-honors-program/fall-2026/session-01/examples/bubble_sort.cpp -o bubble_sort` and give it a count followed by that many integers.
+Stage new Markdown or PDF paths before running the checker, which reads the Git index to find files. Use `CXX=clang++` or `CXX=g++` to choose a compiler on macOS and Linux. From a Visual Studio Developer Command Prompt on Windows, run `python scripts/check_examples.py` to use MSVC. Examples are single-file programs. Build one with `c++ -std=c++17 courses/science-honors-program/fall-2026/session-01/examples/bubble_sort.cpp -o bubble_sort` and give it a count followed by that many integers.
 
 A separate weekly [external link workflow](.github/workflows/external-links.yml) checks HTTP links in Markdown and PDF annotations. To run it locally, use `python scripts/check_links.py --external`. Confirm manual-review results in a signed-out browser before changing a link, since a judge can block automated requests. Record the result and any public fallback in the [external-link review log](EXTERNAL_LINKS.md). Repeated HTTP 404 or 410 responses fail the external check.
 
