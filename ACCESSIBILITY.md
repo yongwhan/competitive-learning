@@ -20,6 +20,12 @@ These results cover the tested viewer and screen-reader combination. The page-by
 
 In the current edition, SHP Session 1 page 3 introduces the instructor in text and Contest 4 page 16 thanks participants and instructors in text. The current PDF structure checks cover 147 slides and 12 instructional figures.
 
+## Current-edition spot check · December 26, 2026
+
+The review used the published PDFs with PDF.js 6.5.438 and Orca 46.1 on Ubuntu. Firefox 162.0.1 exposed the SHP Session 1 page 3 heading and the instructor’s name. In Chrome for Testing 161.0.8219.4, page 3 and Contest 4 page 16 exposed the instructor and closing text. The Orca speech log confirmed the closing acknowledgment and the sentence that follows it during keyboard reading.
+
+The Chrome accessibility tree exposed the sampled titles as text with unnamed heading nodes. In Firefox, the sampled instructor heading had an accessible name. Prefer the tested Firefox setup when using heading navigation. These are targeted checks of the pages changed since the broader review. The automated check continues to compare reading order and figure alternatives across all 147 slides.
+
 ## How to repeat the review
 
 Use Firefox with PDF.js and Orca in browse mode. Install the English speech voice or inspect Orca’s speech log. Start with the published PDF, then repeat the same steps with the rebuilt file.
