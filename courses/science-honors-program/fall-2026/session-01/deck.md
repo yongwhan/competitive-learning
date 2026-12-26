@@ -299,11 +299,11 @@ Take a short break.
 
 # Find your practice problems
 
-SHP students can use the course's Codeforces group. Access can require signing in and joining the group.
+SHP students can use the course’s Codeforces group. If you see a browser challenge or a sign-in prompt, use the signed-out CSES route in the public practice list.
 
 [SHP Codeforces group](https://codeforces.com/group/lfDmo9iEr5)
 
-[Public warm-up, core, and stretch problems](https://github.com/yongwhan/competitive-learning/tree/main/problem-sets)
+[Public practice list with a signed-out Session 1 route](https://github.com/yongwhan/competitive-learning/tree/main/problem-sets)
 
 <!-- slide -->
 
