@@ -29,8 +29,7 @@ jobs:
       - if: matrix.compiler == 'g++'
         run: |
           python -m pip install -r scripts/requirements.txt
-          python scripts/check_links.py --preserve-from 567e2f31107757551975958f3be53c40bb4fe7ac
-          python scripts/sync_legacy_files.py --check
+          python scripts/check_archive.py
           python -m unittest discover -s scripts -p 'test_check_links.py'
 
       - if: matrix.compiler == 'g++'
@@ -41,7 +40,7 @@ jobs:
         name: Check Markdown anchors on Python 3.13
         run: |
           python -m pip install -r scripts/requirements.txt
-          python scripts/check_links.py --preserve-from 567e2f31107757551975958f3be53c40bb4fe7ac
+          python scripts/check_archive.py
           python -m unittest discover -s scripts -p 'test_check_links.py'
 
   windows-msvc:
@@ -78,8 +77,7 @@ jobs:
       - name: Verify the published tags, reading order, and original PDF targets
         run: |
           docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
-            -v "$PWD:/repo" competitive-learning-slides scripts/check_accessible_slides.py \
-            --preserve-from 0807d38c44e5d66f0ba436d44bde619d293867da
+            -v "$PWD:/repo" competitive-learning-slides scripts/check_archive.py --pdfs
           docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
             -v "$PWD:/repo" competitive-learning-slides -m unittest discover -s scripts -p 'test_accessible_slides.py'
       - name: Rebuild the tagged decks and check reproducibility
