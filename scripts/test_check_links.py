@@ -33,6 +33,7 @@ class LocalLinksTest(unittest.TestCase):
         self.deck = self.root / "deck.pdf"
         writer = PdfWriter()
         writer.add_blank_page(width=100, height=100)
+        writer.add_named_destination("Slide 1", 0)
         writer.add_annotation(0, Link(rect=(0, 0, 20, 20), url="https://example.com/"))
         writer.write(self.deck)
         self.tracked = {self.page, self.lesson, self.deck}
@@ -75,6 +76,11 @@ class LocalLinksTest(unittest.TestCase):
     def test_pdf_page_fragment_and_external_annotation_extraction(self):
         self.assertIsNone(local_error(self.page, "deck.pdf#page=1", self.tracked))
         self.assertEqual(local_error(self.page, "deck.pdf#page=2", self.tracked), "PDF page out of range")
+        self.assertIsNone(local_error(self.page, "deck.pdf#nameddest=Slide%201", self.tracked))
+        self.assertEqual(local_error(self.page, "deck.pdf#nameddest=missing", self.tracked),
+                         "missing PDF named destination")
+        self.assertEqual(local_error(self.page, "deck.pdf#nameddest=", self.tracked),
+                         "missing PDF named destination")
         self.assertEqual(list(pdf_external_links(self.deck)), [("https://example.com/", "deck.pdf p. 1")])
 
 
