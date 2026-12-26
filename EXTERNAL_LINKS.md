@@ -1,6 +1,6 @@
 # External-link review
 
-The [external link workflow](.github/workflows/external-links.yml) flags HTTP 403 for manual review. Check flagged pages in a fresh browser profile with no saved session. Record the redirect or page you actually reached and verify any fallback while signed out.
+The [external link workflow](.github/workflows/external-links.yml) flags HTTP 403 for manual review. Check flagged pages in a fresh browser profile with no saved session. Record the redirect or page you actually reached and verify any fallback while signed out. Update the [workflow review records](scripts/external-link-reviews.json) with the reviewed URL, UTC date, exact automated probe message, and learner route. Reports list new, changed, or more than 90-day-old results under NEEDS REVIEW. A repeated missing result still fails the run.
 
 ## December 26, 2026
 

@@ -2,8 +2,10 @@
 """Validate GitHub-style local links and optionally probe external resources."""
 
 import argparse
+import json
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone, date
 from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
@@ -140,17 +142,37 @@ def probe(url):
     return classification, "; ".join(dict.fromkeys(detail for _, detail in failures))
 
 
+def confirmed_review(url, detail, reviews, today):
+    entry = reviews.get(url)
+    if entry and entry["probe"] == detail:
+        age = (today - date.fromisoformat(entry["date"])).days
+        if 0 <= age <= 90:
+            return entry
+    return None
+
+
 def check_external(locations):
-    missing = 0
-    review = 0
+    review_file = ROOT / "scripts" / "external-link-reviews.json"
+    reviews = json.loads(review_file.read_text(encoding="utf-8"))
+    today = datetime.now(timezone.utc).date()
+    missing, new_reviews, confirmed_reviews = [], [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
         for url, (result, detail) in zip(locations, pool.map(probe, locations)):
             if result == "ok":
                 continue
-            missing += result == "missing"
-            review += result == "review"
-            print(f"{result.upper()}: {url} ({detail}) [{', '.join(sorted(locations[url]))}]", flush=True)
-    print(f"External URLs checked: {len(locations)}. Missing: {missing}. Manual review: {review}.")
+            message = f"{url} ({detail}) [{', '.join(sorted(locations[url]))}]"
+            if result == "missing":
+                missing.append(message)
+            elif entry := confirmed_review(url, detail, reviews, today):
+                confirmed_reviews.append(f"{message}. Reviewed {entry['date']}. {entry['learner_route']}")
+            else:
+                new_reviews.append(message)
+    for label, entries in (("MISSING", missing), ("NEEDS REVIEW", new_reviews),
+                           ("REVIEWED", confirmed_reviews)):
+        for entry in entries:
+            print(f"{label}: {entry}", flush=True)
+    print(f"External URLs checked: {len(locations)}. Missing: {len(missing)}. "
+          f"Needs review: {len(new_reviews)}. Previously reviewed: {len(confirmed_reviews)}.")
     return bool(missing)
 
 
