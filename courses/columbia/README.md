@@ -1,3 +1,8 @@
 # Columbia University
 
-The [Columbia teaching record](https://www.yongwhan.io/teaching) lists course offerings and links to the published syllabi for Competitive Programming and Advanced Topics in Competitive Programming. It also records earlier offerings of Technical Interview Preparation in C++.
+| Course | Published syllabus |
+| --- | --- |
+| COMS W4995 · Competitive Programming | [Fall 2026](https://www.yongwhan.io/columbia/w4995/syllabus) |
+| COMS E6998 · Advanced Topics in Competitive Programming | [Fall 2026](https://www.yongwhan.io/columbia/e6998/syllabus) |
+
+The [teaching record](https://www.yongwhan.io/teaching) lists additional offerings, including Technical Interview Preparation in C++.

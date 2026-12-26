@@ -1,0 +1,4 @@
+-r requirements.txt
+charset-normalizer==3.5.3
+pillow==13.0.0
+reportlab==5.2.0

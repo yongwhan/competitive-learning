@@ -1,37 +1,170 @@
 #!/usr/bin/env python3
-"""Check local Markdown links in the teaching collection."""
+"""Validate GitHub-style local links and optionally probe external resources."""
 
+import argparse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from functools import cache
+from html.parser import HTMLParser
 from pathlib import Path
-import re
 import subprocess
-import sys
+from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
+from urllib.request import Request, urlopen
 
+from github_slugger import GithubSlugger
+from markdown_it import MarkdownIt
+from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
-LINK = re.compile(r"\]\(([^\s)]+)\)")
+MARKDOWN = MarkdownIt("commonmark").enable(["table", "strikethrough"])
+
+
+class HtmlReferences(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.anchors = set()
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        for key in ("id", "name") if tag == "a" else ("id",):
+            if attributes.get(key):
+                self.anchors.add(attributes[key])
+        attribute = {"a": "href", "img": "src"}.get(tag)
+        if attribute and attributes.get(attribute):
+            self.links.append(attributes[attribute])
+
+
+@cache
+def parse_markdown(path):
+    html = HtmlReferences()
+    slugger = GithubSlugger()
+    tokens = MARKDOWN.parse(path.read_text(encoding="utf-8"))
+    anchors = set()
+    links = []
+    for index, token in enumerate(tokens):
+        if token.type == "html_block":
+            html.feed(token.content)
+        if token.type != "inline":
+            continue
+        if index > 0 and tokens[index - 1].type == "heading_open":
+            text = "".join(child.content if child.type in ("text", "code_inline", "image")
+                           else " " if child.type in ("softbreak", "hardbreak") else ""
+                           for child in token.children)
+            anchors.add(slugger.slug(text))
+        for child in token.children:
+            if child.type == "html_inline":
+                html.feed(child.content)
+            attribute = {"link_open": "href", "image": "src"}.get(child.type)
+            if attribute and child.attrGet(attribute):
+                links.append(child.attrGet(attribute))
+    return [*links, *html.links], anchors | html.anchors
+
+
+@cache
+def read_pdf(path):
+    return PdfReader(path)
+
+
+def pdf_external_links(path):
+    for number, page in enumerate(read_pdf(path).pages, 1):
+        for reference in page.get("/Annots", []):
+            action = reference.get_object().get("/A")
+            if action and action.get("/S") == "/URI":
+                uri = action.get("/URI")
+                if isinstance(uri, str) and urlsplit(uri).scheme in ("http", "https"):
+                    yield uri, f"{path.relative_to(ROOT)} p. {number}"
+
+
+def local_error(page, reference, tracked):
+    url = urlsplit(reference)
+    if url.scheme or url.netloc:
+        return None
+    location = unquote(url.path)
+    if location.startswith("/"):
+        target = (ROOT / location.lstrip("/")).resolve()
+    else:
+        target = (page.parent / location).resolve() if location else page
+    if target not in tracked:
+        if not target.is_dir() or not any(path.is_relative_to(target) for path in tracked):
+            return "missing tracked path"
+        target = target / "README.md"
+
+    fragment = unquote(url.fragment)
+    if not fragment:
+        return None
+    suffix = target.suffix.lower()
+    if suffix == ".md" and (target not in tracked or fragment not in parse_markdown(target)[1]):
+        return "missing Markdown heading or anchor"
+    if suffix == ".pdf" and fragment.startswith("page="):
+        number = fragment.removeprefix("page=")
+        if not number.isascii() or not number.isdecimal() or not 1 <= int(number) <= len(read_pdf(target).pages):
+            return "PDF page out of range"
+    return None
+
+
+def probe(url):
+    request = Request(url, headers={"User-Agent": "competitive-learning link check"})
+    failures = []
+    for _ in range(2):
+        try:
+            with urlopen(request, timeout=12) as response:
+                return "ok", str(response.status)
+        except HTTPError as error:
+            code = error.code
+            error.close()
+            failures.append((code in (404, 410), f"HTTP {code}"))
+        except (URLError, TimeoutError, OSError) as error:
+            failures.append((False, str(error)))
+    classification = "missing" if all(missing for missing, _ in failures) else "review"
+    return classification, "; ".join(dict.fromkeys(detail for _, detail in failures))
+
+
+def check_external(locations):
+    missing = 0
+    review = 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for url, (result, detail) in zip(locations, pool.map(probe, locations)):
+            if result == "ok":
+                continue
+            missing += result == "missing"
+            review += result == "review"
+            print(f"{result.upper()}: {url} ({detail}) [{', '.join(sorted(locations[url]))}]", flush=True)
+    print(f"External URLs checked: {len(locations)}. Missing: {missing}. Manual review: {review}.")
+    return bool(missing)
 
 
 def main():
-    tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "*.md"], cwd=ROOT)
-    broken = []
-    for relative in tracked.decode().split("\0"):
-        if not relative:
-            continue
-        page = ROOT / relative
-        for reference in LINK.findall(page.read_text(encoding="utf-8")):
-            url = urlsplit(reference)
-            if url.scheme or url.netloc or not url.path:
-                continue
-            target = (page.parent / unquote(url.path)).resolve()
-            if not target.is_relative_to(ROOT) or not target.exists():
-                broken.append(f"{relative}: {reference}")
-    if broken:
-        print("Broken local links:\n" + "\n".join(broken), file=sys.stderr)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--external", action="store_true", help="probe HTTP links in Markdown and PDFs")
+    args = parser.parse_args()
+    listing = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode()
+    tracked = {ROOT / path for path in listing.split("\0") if path}
+    errors = []
+    external = defaultdict(set)
+    checked = 0
+    for page in sorted(tracked):
+        if page.suffix.lower() == ".md":
+            for reference in parse_markdown(page)[0]:
+                url = urlsplit(reference)
+                if url.scheme in ("http", "https") or url.netloc:
+                    external["https:" + reference if reference.startswith("//") else reference].add(
+                        str(page.relative_to(ROOT)))
+                elif not url.scheme:
+                    checked += 1
+                    if error := local_error(page, reference, tracked):
+                        errors.append(f"{page.relative_to(ROOT)}: {reference}: {error}")
+        elif args.external and page.suffix.lower() == ".pdf":
+            for url, location in pdf_external_links(page):
+                external[url].add(location)
+
+    if errors:
+        print("\n".join(errors))
         return 1
-    print("Teaching material links passed.")
-    return 0
+    print(f"Passed {checked} local Markdown links (including heading and PDF page references).", flush=True)
+    return int(args.external and check_external(external))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

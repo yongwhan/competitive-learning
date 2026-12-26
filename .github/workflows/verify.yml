@@ -1,9 +1,10 @@
-name: Verify Teaching material links
+name: Verify teaching materials
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,8 +12,24 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [g++, clang++]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 scripts/check_links.py
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_examples.py
+        env:
+          CXX: ${{ matrix.compiler }}
+      - if: matrix.compiler == 'g++'
+        run: |
+          python -m pip install -r scripts/requirements-slides.txt
+          python scripts/check_links.py
+          python -m unittest discover -s scripts -p 'test_*.py'
+          python scripts/build_slides.py
+          git diff --exit-code -- '*.pdf'
