@@ -49,24 +49,7 @@ Modulo 1,000,000,007, this takes O(log n) time for n &gt;= 2 and O(1) matrices.
 
 # Fibonacci: the essential C++
 
-```cpp
-constexpr long long MOD = 1'000'000'007;
-struct Mat { long long a, b, c, d; };
-Mat mul(Mat x, Mat y) {
-    return {(x.a*y.a + x.b*y.c) % MOD,
-            (x.a*y.b + x.b*y.d) % MOD,
-            (x.c*y.a + x.d*y.c) % MOD,
-            (x.c*y.b + x.d*y.d) % MOD};
-}
-long long fib(long long n) {
-    Mat r{1, 0, 0, 1}, x{1, 1, 1, 0};
-    for (; n > 0; n >>= 1) {
-        if (n & 1) r = mul(r, x);
-        x = mul(x, x);
-    }
-    return r.b;
-}
-```
+<!-- snippet {"example":"matrix_fibonacci.cpp","start":"constexpr long long MOD","stop":"int main()"} -->
 
 <!-- slide -->
 

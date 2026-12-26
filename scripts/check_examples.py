@@ -109,6 +109,14 @@ CASES = {
     shp_example(3, "maximum_multiple_sum"): [
         ("99\n" + "".join(f"{n}\n" for n in range(2, 101)), "2\n3\n" + "2\n" * 97),
     ],
+    DP_EXAMPLES / "matrix_fibonacci.cpp": [
+        ("0\n", "0\n"),
+        ("1\n", "1\n"),
+        ("2\n", "1\n"),
+        ("13\n", "233\n"),
+        ("100\n", "687995182\n"),
+        ("1000000000000000000\n", "209783453\n"),
+    ],
     DP_EXAMPLES / "cutting_sticks.cpp": [
         ("20 0\n", "0\n"),
         ("20 1\n8\n", "20\n"),
