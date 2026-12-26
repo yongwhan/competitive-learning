@@ -8,6 +8,8 @@ import shlex
 import subprocess
 from tempfile import TemporaryDirectory
 
+from contest_cases import contest_cases
+
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTIONS = (ROOT / "courses", ROOT / "training-camps")
 SHP = Path("courses/science-honors-program/fall-2026")
@@ -72,6 +74,7 @@ def palindrome_cases(expected):
 
 
 CASES = {
+    **contest_cases(),
     shp_example(1, "bubble_sort"): [
         ("5\n3 -1 3 0 -8\n", "-8 -1 0 3 3\n"),
         ("0\n", "\n"),
