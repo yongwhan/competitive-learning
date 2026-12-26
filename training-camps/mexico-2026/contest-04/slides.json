@@ -1,0 +1,35 @@
+{
+  "pdf": "Training_Camp_Mexico_2026___Contest_4___Div_C___Editorial.pdf",
+  "label": "TRAINING CAMP MEXICO 2026 / DIVISION C / CONTEST 4",
+  "pages": {
+    "7": {
+      "title": "E. Subsequence Update",
+      "blocks": [
+        "Pair the first selected index with the last, the second with the penultimate, and so on. While both outside groups have indices left, reversal swaps outside with outside.",
+        "After one outside group runs out, every swap that crosses the target boundary uses the remaining outside side. Inside-inside swaps preserve the sum.",
+        "On either side, pick equally many inside positions and outside values. Reversing those selected indices exchanges the two groups.",
+        "Let m be the target length. Take the smaller sum of the m smallest values in a[1..r] and in a[l..n]. Time O(n log n).",
+        {"text": "Original problem: Codeforces 2063B", "url": "https://codeforces.com/problemset/problem/2063/B"}
+      ]
+    },
+    "10": {
+      "title": "H. Digital string maximization",
+      "blocks": [
+        "At each index i, choose the largest reachable digit: score(j) = s[j] - (j - i), for i <= j <= min(i + 9, n - 1). Move it left, decrementing it on each swap.",
+        "For a tie j < k with digits a and b, b = a + (k - j). Take j first, then move k to j + 1. The resulting suffix matches taking k first except for a + 1 in place of a at j + 1.",
+        "Any subsequent legal suffix swaps from the latter arrangement also work with that extra unit. Thus an earlier tied choice can do at least as well. Time O(n).",
+        {"text": "Original problem: Codeforces 2050D", "url": "https://codeforces.com/problemset/problem/2050/D"}
+      ]
+    },
+    "13": {
+      "title": "K. Three Strings",
+      "blocks": [
+        "dp[i][j] is the minimum mismatch count after consuming i characters from a and j from b. Initialize all cells to infinity, except dp[0][0] = 0.",
+        {"code": "for i = 0..len(a), for j = 0..len(b):\n    if dp[i][j] is infinity: continue\n    if i < len(a): relax dp[i+1][j] by dp[i][j] + (a[i] != c[i+j])\n    if j < len(b): relax dp[i][j+1] by dp[i][j] + (b[j] != c[i+j])"},
+        "Every interleaving ends by taking a character from one source. Either transition therefore covers its last step. Answer: dp[len(a)][len(b)].",
+        "Time O(len(a) * len(b)). Use rolling rows for O(len(b)) space.",
+        {"text": "Original problem: Codeforces 2050E", "url": "https://codeforces.com/problemset/problem/2050/E"}
+      ]
+    }
+  }
+}

@@ -38,9 +38,13 @@ class HtmlReferences(HTMLParser):
 
 @cache
 def parse_markdown(path):
+    return parse_markdown_text(path.read_text(encoding="utf-8"))
+
+
+def parse_markdown_text(text):
     html = HtmlReferences()
     slugger = GithubSlugger()
-    tokens = MARKDOWN.parse(path.read_text(encoding="utf-8"))
+    tokens = MARKDOWN.parse(text)
     anchors = set()
     links = []
     for index, token in enumerate(tokens):
@@ -135,13 +139,39 @@ def check_external(locations):
     return bool(missing)
 
 
+def check_public_paths(revision, tracked):
+    listing = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", "--name-only", revision], cwd=ROOT, text=True,
+    )
+    original = [path for path in listing.split("\0") if path]
+    errors = []
+    count = 0
+    for relative in original:
+        current = ROOT / relative
+        if current not in tracked or not current.is_file():
+            errors.append(f"Missing previously published path: {relative}")
+        elif current.suffix.lower() == ".md":
+            previous = subprocess.check_output(
+                ["git", "show", f"{revision}:{relative}"], cwd=ROOT, encoding="utf-8",
+            )
+            anchors = parse_markdown_text(previous)[1]
+            count += len(anchors)
+            for anchor in sorted(anchors - parse_markdown(current)[1]):
+                errors.append(f"Missing previously published anchor: {relative}#{anchor}")
+    if not errors:
+        print(f"Preserved {len(original)} published paths and {count} Markdown anchors.")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--external", action="store_true", help="probe HTTP links in Markdown and PDFs")
+    parser.add_argument("--preserve-from", metavar="REVISION",
+                        help="require all paths and Markdown anchors present in a published revision")
     args = parser.parse_args()
     listing = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode()
     tracked = {ROOT / path for path in listing.split("\0") if path}
-    errors = []
+    errors = check_public_paths(args.preserve_from, tracked) if args.preserve_from else []
     external = defaultdict(set)
     checked = 0
     for page in sorted(tracked):

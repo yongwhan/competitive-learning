@@ -1,6 +1,7 @@
 """Regression coverage for local fragments and archive link checks."""
 
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -9,7 +10,7 @@ from urllib.error import HTTPError
 from pypdf import PdfWriter
 from pypdf.annotations import Link
 
-from check_links import local_error, parse_markdown, pdf_external_links, probe
+from check_links import check_public_paths, local_error, parse_markdown, pdf_external_links, probe
 
 
 class LocalLinksTest(unittest.TestCase):
@@ -51,6 +52,20 @@ class LocalLinksTest(unittest.TestCase):
         self.assertIsNone(local_error(self.page, links[0], self.tracked))
         self.assertIsNotNone(local_error(self.page, "lesson%20notes/#typo", self.tracked))
         self.assertEqual(local_error(self.page, "../other.md", self.tracked), "missing tracked path")
+
+    def test_published_file_and_bookmark_cannot_disappear(self):
+        subprocess.run(["git", "init", "--quiet"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        published = subprocess.check_output(["git", "write-tree"], cwd=self.root, text=True).strip()
+
+        self.lesson.write_text("## New title\n", encoding="utf-8")
+        self.assertEqual(
+            check_public_paths(published, self.tracked - {self.deck}),
+            [
+                "Missing previously published path: deck.pdf",
+                "Missing previously published anchor: lesson notes/README.md#section",
+            ],
+        )
 
     def test_pdf_page_fragment_and_external_annotation_extraction(self):
         self.assertIsNone(local_error(self.page, "deck.pdf#page=1", self.tracked))

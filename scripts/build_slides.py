@@ -17,12 +17,12 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT / "slide-sources"
+COLLECTIONS = (ROOT / "courses", ROOT / "training-camps")
 ORIGINAL = "f8cb56bc258a587640076c062b550e5005bc562d"
 
 
-def example_lines(block):
-    source = (ROOT / "examples" / block["example"]).read_text(encoding="utf-8")
+def example_lines(block, examples):
+    source = (examples / block["example"]).read_text(encoding="utf-8")
     lines = source.splitlines()
     start = next(i for i, line in enumerate(lines) if line.startswith(block["start"]))
     stop = next((i for i in range(start + 1, len(lines))
@@ -30,7 +30,7 @@ def example_lines(block):
     return "\n".join(lines[start:stop]).rstrip().splitlines()
 
 
-def render(page, description, number, total, label):
+def render(page, description, number, total, label, examples):
     """Draw a page with the original edition's aspect ratio and color palette."""
     width, height = float(page.mediabox.width), float(page.mediabox.height)
     scale = width / 720
@@ -69,7 +69,7 @@ def render(page, description, number, total, label):
         elif "text" in block:
             paragraph(block["text"], "Helvetica-Bold", 15, accent, block.get("url"))
         else:
-            lines = example_lines(block) if "example" in block else block["code"].splitlines()
+            lines = example_lines(block, examples) if "example" in block else block["code"].splitlines()
             font = 14 * scale
             leading = 17 * scale
             if any(stringWidth(line, "Courier", font) > available - 26 * scale for line in lines):
@@ -93,6 +93,13 @@ def render(page, description, number, total, label):
 def build(source):
     document = json.loads(source.read_text(encoding="utf-8"))
     filename = document["pdf"]
+    if not document["pages"]:
+        if not (ROOT / filename).is_file():
+            raise FileNotFoundError(f"Missing archived slide deck: {filename}")
+        print(f"Using archived PDF as published: {filename}.")
+        return
+
+    examples = source.parent / "examples"
     original = subprocess.run(
         ["git", "show", f"{ORIGINAL}:{filename}"], cwd=ROOT,
         capture_output=True, check=True,
@@ -101,7 +108,9 @@ def build(source):
     for number, description in document["pages"].items():
         index = int(number) - 1
         page = writer.pages[index]
-        replacement = render(page, description, index + 1, len(writer.pages), document["label"])
+        replacement = render(
+            page, description, index + 1, len(writer.pages), document["label"], examples,
+        )
         del page[NameObject("/Contents")]
         if description.get("drop_links"):
             page.pop(NameObject("/Annots"), None)
@@ -119,5 +128,5 @@ def build(source):
 
 
 if __name__ == "__main__":
-    for source in sorted(SOURCES.glob("*.json")):
+    for source in sorted(path for collection in COLLECTIONS for path in collection.rglob("slides.json")):
         build(source)
