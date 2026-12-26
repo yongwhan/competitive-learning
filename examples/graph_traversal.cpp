@@ -24,13 +24,32 @@ std::vector<int> bfs(const Graph& graph, int start) {
     return order;
 }
 
-void dfs(const Graph& graph, int vertex, std::vector<bool>& visited,
-         std::vector<int>& order) {
-    visited[vertex] = true;
-    order.push_back(vertex);
-    for (int next : graph[vertex]) {
-        if (!visited[next]) dfs(graph, next, visited, order);
+std::vector<int> dfs(const Graph& graph, int start) {
+    struct Frame {
+        int vertex;
+        std::size_t next_neighbor;
+    };
+    std::vector<int> order{start};
+    std::vector<bool> visited(graph.size());
+    visited[start] = true;
+
+    // A frame remembers where the recursive traversal would resume.
+    std::vector<Frame> stack{{start, 0}};
+    while (!stack.empty()) {
+        auto& frame = stack.back();
+        const auto& neighbors = graph[frame.vertex];
+        if (frame.next_neighbor == neighbors.size()) {
+            stack.pop_back();
+            continue;
+        }
+        const int next = neighbors[frame.next_neighbor++];
+        if (!visited[next]) {
+            visited[next] = true;
+            order.push_back(next);
+            stack.push_back({next, 0});
+        }
     }
+    return order;
 }
 
 void print(const std::vector<int>& order) {
@@ -43,18 +62,15 @@ void print(const std::vector<int>& order) {
 
 int main() {
     int vertices, edges;
-    std::cin >> vertices >> edges;  // At least one vertex, numbered from 0.
+    if (!(std::cin >> vertices >> edges) || vertices <= 0 || edges < 0) return 1;
+    // Vertices are numbered from 0.
     Graph graph(vertices);
     for (int i = 0; i < edges; ++i) {
         int u, v;
-        std::cin >> u >> v;
+        if (!(std::cin >> u >> v) || u < 0 || u >= vertices || v < 0 || v >= vertices) return 1;
         graph[u].push_back(v);
         graph[v].push_back(u);
     }
     print(bfs(graph, 0));
-
-    std::vector<int> order;
-    std::vector<bool> visited(vertices);
-    dfs(graph, 0, visited, order);
-    print(order);
+    print(dfs(graph, 0));
 }

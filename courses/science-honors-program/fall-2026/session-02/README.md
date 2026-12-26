@@ -37,7 +37,7 @@ Use this undirected graph and visit neighbors in input order. The first line is 
 
 - **BFS** uses a FIFO queue. Starting at 0, it enqueues 1 and 2, then reaches 3 through 1 and 4 through 2. Mark a vertex when enqueuing it, so 3 is never queued by both 1 and 2. Order: `0 1 2 3 4`. It finds shortest edge-count distances in an unweighted graph.
 - **DFS** uses recursive calls or an explicit stack. Mark each vertex upon entering it, before recursing. Following the first unvisited neighbor leads from 0 to 1, then 3, then 2 and 4. Order: `0 1 3 2 4`.
-- Both take O(V + E) time with adjacency lists. A traversal from 0 visits its connected component. To visit an entire disconnected graph, launch another traversal at each still-unvisited vertex. The recursive DFS can use O(V) stack space.
+- Both take O(V + E) time with adjacency lists. A traversal from 0 visits its connected component. To visit an entire disconnected graph, launch another traversal at each still-unvisited vertex. The example uses an explicit stack with O(V) space. Each frame remembers the next neighbor to visit, preserving the recursive traversal order without relying on the call stack.
 
 [Run the BFS and DFS example](examples/graph_traversal.cpp). For a stretch exercise, modify the BFS to output the number of edges from 0 to each reachable vertex, then try a graph with an isolated vertex. A deque supports 0–1 BFS for 0- and 1-weighted edges. Dijkstra uses a minimum-priority queue for nonnegative edge weights.
 
