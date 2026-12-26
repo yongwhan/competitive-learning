@@ -1,5 +1,7 @@
 # Problem sets
 
+For guided sequences, use [ICPC University’s practice index](https://u.icpc.global/problems/) and [mapped starter set](https://u.icpc.global/problems/starter-set/). The links below pair individual judge problems with examples from this portfolio.
+
 Open the judge statement before consulting the archived solution. For each problem, note the constraints, write a tiny example by hand, and explain the time bound.
 
 ## Foundations
