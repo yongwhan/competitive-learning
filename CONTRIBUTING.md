@@ -2,7 +2,7 @@
 
 Open a [GitHub issue](https://github.com/yongwhan/competitive-learning/issues/new) for a broken link, a suspected error, or a teaching note. Name the course or workshop, give the slide or page number if applicable, and describe the correction or where students got stuck.
 
-For a change to the ICPC curriculum or mapped problems, use [ICPC University’s resource feedback channel](https://u.icpc.global/). Include attribution and publication permission before submitting new third-party material. See [reuse permissions and credits](RIGHTS.md).
+For a change to the ICPC curriculum or mapped problems, use [ICPC University’s resource feedback channel](https://u.icpc.global/). Include attribution and publication permission before submitting new third-party material. When adding or revising an asset, update the [reuse inventory](RIGHTS.md) with the source, current reuse status, and any separately credited components. List permission only when its scope is documented.
 
 ## Run the checks
 

@@ -29,7 +29,7 @@ jobs:
       - if: matrix.compiler == 'g++'
         run: |
           python -m pip install -r scripts/requirements.txt
-          python scripts/check_links.py --preserve-from cdcae942f9f8a2c8bd0f896294c8d714001a0078
+          python scripts/check_links.py --preserve-from 567e2f31107757551975958f3be53c40bb4fe7ac
           python scripts/sync_legacy_files.py --check
           python -m unittest discover -s scripts -p 'test_check_links.py'
 
