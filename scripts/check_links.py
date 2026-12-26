@@ -116,6 +116,10 @@ def local_error(page, reference, tracked):
         number = fragment.removeprefix("page=")
         if not number.isascii() or not number.isdecimal() or not 1 <= int(number) <= len(read_pdf(target).pages):
             return "PDF page out of range"
+    if suffix == ".pdf" and fragment.startswith("nameddest="):
+        name = fragment.removeprefix("nameddest=")
+        if not name or name not in read_pdf(target).named_destinations:
+            return "missing PDF named destination"
     return None
 
 
