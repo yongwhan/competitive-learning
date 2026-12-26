@@ -93,6 +93,12 @@ CASES = {
         ("7 5\n0 1\n1 2\n2 0\n2 3\n4 5\n", "0 1 2 3\n0 1 2 3\n"),
         traversal_chain_case(200_000),
     ],
+    shp_example(2, "graph_practice_answer"): [
+        ("7 5\n0 1\n1 2\n2 0\n2 3\n4 5\n", "0 1 1 2 -1 -1 -1\n3\n"),
+        ("1 0\n", "0\n1\n"),
+        ("5 4\n0 1\n0 2\n1 3\n3 4\n", "0 1 1 2 3\n1\n"),
+        ("4 0\n", "0 -1 -1 -1\n4\n"),
+    ],
     shp_example(3, "chessboard_and_queens"): [
         ("........\n" * 8, "92\n"),
         ("********\n" + "........\n" * 7, "0\n"),
