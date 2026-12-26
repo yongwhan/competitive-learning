@@ -1,0 +1,54 @@
+{
+  "pdf": "Fall 2026 SHP_ Introduction to Algorithms_ Session 2.pdf",
+  "label": "SHP / SESSION 2 / CHRISTIAN YONGWHAN LIM",
+  "pages": {
+    "4": {
+      "title": "Practice with vector",
+      "blocks": ["Append 4, 7, and 2. Remove the last item with pop_back().", "Print the value at index 0 and the size.", {"text": "Check: 4 and 2"}]
+    },
+    "5": {
+      "title": "Queue: first in, first out",
+      "blocks": ["Use push() at the back, front() to inspect the next item, and pop() to remove it. Check empty() before inspecting or popping.", "std::queue has size() and empty(). To discard its contents, assign an empty queue, for example q = {}.", "Breadth-first search uses a queue to explore vertices by distance."]
+    },
+    "6": {
+      "title": "Practice with queue",
+      "blocks": ["Enqueue A, B, and C in that order. Remove one item and inspect the front.", {"text": "Check: B"}]
+    },
+    "7": {
+      "title": "Stack: last in, first out",
+      "blocks": ["Use push() to add an item, top() to inspect it, and pop() to discard it. Call empty() before accessing the top.", "Reset a stack with an empty value, for example s = {}.", "Recursive depth-first search uses the call stack; an iterative traversal can use a stack you manage."]
+    },
+    "8": {
+      "title": "Practice with stack",
+      "blocks": ["Push 3 and 9, then pop. Push 5 and inspect the top.", {"text": "Check: 5"}]
+    },
+    "10": {
+      "title": "Practice with deque",
+      "blocks": ["Push 2 to the back, 1 to the front, and 3 to the back. Pop from the back.", {"text": "Check: front 1, back 2"}]
+    },
+    "11": {
+      "title": "Priority queue",
+      "blocks": ["Use push(), top(), and pop(). A default std::priority_queue puts the greatest item on top.", "Check size() or empty(). Reset it with an empty value, for example pq = {}.", "Dijkstra uses a minimum-priority queue to process the smallest tentative distance first."]
+    },
+    "12": {
+      "title": "Practice with priority_queue",
+      "blocks": ["Push 6, 2, and 9 into a default priority queue. Pop once and inspect the top.", {"text": "Check: 6"}]
+    },
+    "13": {
+      "title": "Trace BFS and DFS",
+      "blocks": ["Undirected edges in input order: 0-1, 0-2, 1-3, 2-3, 2-4. Start at 0 and consider neighbors in that order.", "BFS: mark when inserting in the queue. The order is 0, 1, 2, 3, 4. Each vertex is queued once.", "DFS: mark on entering a recursive call. Follow 0, 1, 3, 2, 4 before rewinding.", "Both scan adjacency lists in O(V + E) time. Repeat from any unvisited vertex to cover disconnected components."]
+    },
+    "15": {
+      "title": "Practice with set",
+      "blocks": ["Insert 4, 1, 4, and 2. Erase 1 and print the set in iteration order.", {"text": "Check: 2, 4"}]
+    },
+    "17": {
+      "title": "Practice with map",
+      "blocks": ["Read the words red, blue, red. Count the occurrences of each word by using it as a key. Print the keys and counts in iteration order.", {"text": "Check: blue 1, then red 2"}]
+    },
+    "19": {
+      "title": "Group exercise",
+      "blocks": ["Implement BFS and DFS on the graph from slide 13. Predict both traversal orders first, then compare your output.", "Add an isolated vertex and adapt the traversal to count all connected components.", "As a stretch task, compute shortest distances from vertex 0 and identify vertices it cannot reach."]
+    }
+  }
+}

@@ -1,6 +1,10 @@
 # Competitive Learning
 
-For a structured course or team practice, start at [ICPC University](https://u.icpc.global/). This archive contains materials from my Columbia teaching, Science Honors Program sessions, and Training Camp México.
+This archive contains materials from my Columbia teaching, Science Honors Program sessions, and Training Camp México. For a full training sequence, use [ICPC University](https://u.icpc.global/).
+
+- **New to C++?** Build Hello World and run the sorting example in [SHP Session 1](courses/science-honors-program/session-1.md).
+- **Running team practice?** Use the [two-hour dynamic programming workshop](workshops/) with timed tasks and a review rubric.
+- **Upsolving Contest 4?** Pick a problem from the [A–L judge and editorial index](editorials/).
 
 | Collection | What to find |
 | --- | --- |
@@ -15,4 +19,4 @@ For a structured course or team practice, start at [ICPC University](https://u.i
 
 [Algorithm reference](https://github.com/yongwhan/competitive-programming-library) · [Practice solutions](https://github.com/yongwhan/competitive-programming-solutions) · [Teaching website](https://www.yongwhan.io/teaching)
 
-[Report a material correction](CONTRIBUTING.md). The PDF URLs are stable. Follow problem and source credits in the materials, and check the applicable permissions before redistributing them.
+[Report a material correction](CONTRIBUTING.md). See [reuse permissions and credits](RIGHTS.md) before redistributing material. The public PDF paths are stable.
