@@ -2,6 +2,8 @@
 
 Allow about two hours. You should be comfortable with arrays, recursion, and time complexity. Use the [text companion](notes.md) when a state or recurrence is unfamiliar. You can do the traces on paper and run the tree example locally.
 
+If you are coming from the SHP lessons, check your readiness with the [recursion and memoization bridge](../../../courses/science-honors-program/fall-2026/dp-bridge.md).
+
 ## Objectives
 
 By the end, you should be able to:

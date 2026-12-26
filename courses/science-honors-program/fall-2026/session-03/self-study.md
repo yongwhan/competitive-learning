@@ -59,3 +59,5 @@ Enter count `1` followed by n = `8`. The program prints the maximizing divisor, 
 ## Check your work
 
 Use the [answer key](answers.md#independent-tasks). Give yourself full credit if you can justify candidate coverage, show the exact check for a palindrome or diagonal conflict, and get the exact outputs for the base-two prefix, both board cases, and both small multiple-sum cases.
+
+Continue with the [recursion and memoization bridge](../dp-bridge.md) before the camp DP workshop.
