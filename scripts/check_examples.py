@@ -36,6 +36,12 @@ def chain_tree_input(nodes):
     return f"{nodes}\n" + "".join(f"{v} {v + 1}\n" for v in range(1, nodes))
 
 
+def traversal_chain_case(vertices):
+    edges = "".join(f"{v} {v + 1}\n" for v in range(vertices - 1))
+    order = " ".join(map(str, range(vertices))) + "\n"
+    return f"{vertices} {vertices - 1}\n" + edges, order * 2
+
+
 def brute_palindromic_substrings(text):
     count = 0
     for start in range(len(text)):
@@ -82,6 +88,7 @@ CASES = {
         ("4 1\n1 2\n", "0\n0\n"),
         ("6 5\n0 2\n0 1\n2 3\n1 3\n3 4\n", "0 2 1 3 4\n0 2 3 1 4\n"),
         ("7 5\n0 1\n1 2\n2 0\n2 3\n4 5\n", "0 1 2 3\n0 1 2 3\n"),
+        traversal_chain_case(200_000),
     ],
     shp_example(3, "chessboard_and_queens"): [
         ("........\n" * 8, "92\n"),
