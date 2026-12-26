@@ -6,7 +6,7 @@ Try the judge task before revealing its hint or consulting the reference. For ea
 
 | Order | Task | Focus | Reference |
 | --- | --- | --- | --- |
-| Warm-up | [CSES 1068 · Weird Algorithm](https://cses.fi/problemset/task/1068) | Trace a loop and use a type large enough for intermediate values | [Session 1 notes](../courses/science-honors-program/session-1.md) |
+| Warm-up | [CSES 1068 · Weird Algorithm](https://cses.fi/problemset/task/1068) | Trace a loop and use a type large enough for intermediate values | [Session 1 notes](../courses/science-honors-program/fall-2026/session-01/) |
 | Core | [Codeforces 158A · Next Round](https://codeforces.com/problemset/problem/158/A) | Count in one pass. Check a tie at the cutoff and scores of zero. | [Archived solution](https://github.com/yongwhan/competitive-programming-solutions/blob/main/codeforces/158A.cpp) |
 | Stretch | [Codeforces 1A · Theatre Square](https://codeforces.com/problemset/problem/1/A) | Compute an integer result in constant time and check overflow. | [Archived solution](https://github.com/yongwhan/competitive-programming-solutions/blob/main/codeforces/1A.cpp) |
 
@@ -59,8 +59,8 @@ For another boundary exercise, try [Codeforces 71A · Way Too Long Words](https:
 
 | Problem | Focus | Reference |
 | --- | --- | --- |
-| [CSES 1722 · Fibonacci Numbers](https://cses.fi/problemset/task/1722) | Apply binary exponentiation to a two-value recurrence. | [Workshop notes](../workshops/notes.md#sequence-dp-and-large-queries--slides-412) |
-| [CSES 1131 · Tree Diameter](https://cses.fi/problemset/task/1131) | Combine the two best child heights at a node. | [Workshop notes](../workshops/notes.md#tree-dp--slides-1323) |
+| [CSES 1722 · Fibonacci Numbers](https://cses.fi/problemset/task/1722) | Apply binary exponentiation to a two-value recurrence. | [Workshop notes](../training-camps/mexico-2026/dynamic-programming/notes.md#sequence-dp-and-large-queries--slides-412) |
+| [CSES 1131 · Tree Diameter](https://cses.fi/problemset/task/1131) | Combine the two best child heights at a node. | [Workshop notes](../training-camps/mexico-2026/dynamic-programming/notes.md#tree-dp--slides-1323) |
 | [UVa 10003 · Cutting Sticks](https://onlinejudge.org/external/100/10003.pdf) | Choose the first cut and split the interval into two subproblems. | [Archived solution](https://github.com/yongwhan/competitive-programming-solutions/blob/main/uva/10003.cpp) |
 | [UVa 10405 · Longest Common Subsequence](https://onlinejudge.org/external/104/10405.pdf) | Compare the final characters of two prefixes. | [C++17 reference implementation](https://github.com/yongwhan/competitive-programming-library/blob/master/include/dynamic-programming/longest_common_subsequence.hpp) |
 
