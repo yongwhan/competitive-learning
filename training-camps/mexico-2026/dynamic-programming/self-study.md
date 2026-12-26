@@ -115,6 +115,15 @@ Compute shorter boundary spans first. For the entire stick, the candidate totals
 
 For a stick of length 20 with cuts at positions 3, 8, and 10, compute each possible first-cut total and give one cheapest order. Also check a length-20 stick with zero cuts and with a single cut at 8. [Cutting key and pseudocode](answers.md#cutting-sticks)
 
+Run the [standalone interval-split example](examples/cutting_sticks.cpp) from this workshop directory:
+
+```sh
+c++ -std=c++17 -O2 examples/cutting_sticks.cpp -o cutting_sticks
+printf '10 3\n4 5 7\n' | ./cutting_sticks
+```
+
+It prints `19`. This local exercise takes one case: stick length (1 through 10⁹), cut count (0 through 300), then the strictly increasing interior cut positions. It prints the minimum cost as a 64-bit integer.
+
 ## Self-grade · 110–120 minutes
 
 For one of your solutions, award one point for each item:

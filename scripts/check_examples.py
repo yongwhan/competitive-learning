@@ -103,6 +103,13 @@ CASES = {
     shp_example(3, "maximum_multiple_sum"): [
         ("99\n" + "".join(f"{n}\n" for n in range(2, 101)), "2\n3\n" + "2\n" * 97),
     ],
+    DP_EXAMPLES / "cutting_sticks.cpp": [
+        ("20 0\n", "0\n"),
+        ("20 1\n8\n", "20\n"),
+        ("10 3\n4 5 7\n", "19\n"),
+        ("20 3\n3 8 10\n", "37\n"),
+        ("1000000000 3\n250000000 500000000 750000000\n", "2000000000\n"),
+    ],
     DP_EXAMPLES / "tree_diameter.cpp": [
         ("1\n", "0\n"),
         ("2\n1 2\n", "1\n"),
