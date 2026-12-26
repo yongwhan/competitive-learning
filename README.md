@@ -8,6 +8,10 @@ Teaching materials for algorithms and competitive programming by Christian Yongw
 | [Columbia University](courses/columbia/) | Published syllabi and the teaching record |
 | [Training Camp México · 2026](training-camps/mexico-2026/) | Division C dynamic programming workshop and the Contest 4 editorial |
 | [Study sequence](curriculum/) | A path from analyzing a solution to reviewing a contest |
+| [Workshops](workshops/) | A two-hour dynamic programming session plan |
+| [Problem sets](problem-sets/) | Guided practice with original judge statements and reference code |
+| [Editorials](editorials/) | Contest 4 review materials for Training Camp México |
+| [Resources](resources/) | Algorithm references, problem indexes, and course links |
 
 [Algorithm reference](https://github.com/yongwhan/competitive-programming-library) · [Practice solutions](https://github.com/yongwhan/competitive-programming-solutions) · [Teaching website](https://www.yongwhan.io/teaching)
 
