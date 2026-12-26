@@ -10,6 +10,8 @@ ITESO, Guadalajara, Jalisco · August 7, 2026
 
 # Contest map
 
+<!-- row headers -->
+
 | Problem | CF rating | Key idea |
 | --- | ---: | --- |
 | A | 800 | Mode of three candidates |
@@ -156,14 +158,14 @@ Time O(nm) to read and output the grid. Auxiliary memory O(n + m).
 
 dp[i][j] is the minimum mismatch count after consuming i characters from a and j from b. Initialize all cells to infinity, except dp[0][0] = 0.
 
-```
+```pseudocode
 for i = 0..len(a), for j = 0..len(b):
     if dp[i][j] is infinity: continue
     if i < len(a): relax dp[i+1][j] by dp[i][j] + (a[i] != c[i+j])
     if j < len(b): relax dp[i][j+1] by dp[i][j] + (b[j] != c[i+j])
 ```
 
-Every interleaving ends by taking a character from one source. Either transition therefore covers its last step. Answer: dp[len(a)][len(b)].
+Advance one source index at a time. Add one mismatch only if the chosen character differs from the target. The answer uses all characters from both sources.
 
 Time O(len(a) * len(b)). Use rolling rows for O(len(b)) space.
 

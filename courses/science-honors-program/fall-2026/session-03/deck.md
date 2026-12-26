@@ -87,6 +87,8 @@ The input consists of eight rows with eight characters each. A period denotes a 
 
 # Chessboard and Queens · Sample
 
+Four squares are reserved, counted from one. In row 3 it is column 3. In row 6 they are columns 6 and 7. In row 7 it is column 4.
+
 ```
 ........
 ........

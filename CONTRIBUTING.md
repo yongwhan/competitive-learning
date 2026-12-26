@@ -34,7 +34,7 @@ A separate weekly [external link workflow](.github/workflows/external-links.yml)
 Each collection has a complete editable Markdown manuscript named `deck.md`. Edit the text or the individual SVG diagrams in its `figures/` directory. The original authoring files were not in the repository. The five manuscripts are reconstructions of the published slides, with chart descriptions, editable text in place of statement screenshots, and individual figure assets. The old `slides.json` files preserve the archived replacement recipes and legacy downloads.
 
 1. Start each slide with a Markdown `#` heading. Separate slides with `<!-- slide -->` on its own line. Use true lists and tables for structured material.
-2. Use Markdown image alt text that conveys the figure's instructional meaning. Add a nearby text explanation when a short description cannot carry all the information. Photographs are replaceable image assets. Code snippets pulled from a lesson's `examples/` directory use a `<!-- snippet {...} -->` directive.
+2. Use Markdown image alt text that conveys the figure's instructional meaning. Add a nearby text explanation when a short description cannot carry all the information. Photographs are replaceable image assets. Code snippets pulled from a lesson's `examples/` directory use a `<!-- snippet {...} -->` directive. Label code fences with `cpp`, `sh`, `bat`, or `pseudocode`. Use a Markdown table for data that depends on row and column position. Put `<!-- row headers -->` on its own line before a slide’s table when its first column identifies each row.
 3. From the repository root, rebuild and verify the tagged PDFs:
 
    ```sh
@@ -45,7 +45,7 @@ Each collection has a complete editable Markdown manuscript named `deck.md`. Edi
      -v "$PWD:/repo" competitive-learning-slides scripts/check_accessible_slides.py
    ```
 
-4. Review the rendered pages and the spoken order implied by the PDF tags. Check that every diagram's alt text matches the figure. The verification job compares PDF structure-tree text and figure alternatives with the source on every slide and runs veraPDF's PDF/UA-1 validation. It also checks the pre-rebuild bookmarks and page links.
+4. Review the rendered pages and the spoken order implied by the PDF tags. Check that every diagram's alt text matches the figure. The verification job compares PDF structure-tree text and figure alternatives with the source on every slide and runs veraPDF's PDF/UA-1 validation. It also checks the pre-rebuild bookmarks and page links. Repeat the [screen-reader review](ACCESSIBILITY.md) on changed slides.
 5. Commit the manuscript, any changed figure or example, and the rebuilt PDF at its published path. Record teaching corrections in [the corrections log](CORRECTIONS.md).
 
 The renderer needs no Git history to build the PDFs. To check compatibility with the previously published decks, pass `--preserve-from 0807d38c44e5d66f0ba436d44bde619d293867da` to the verifier from a clone containing that commit. For general link regressions on the old repository paths, use `scripts/check_links.py --preserve-from` with the same commit.

@@ -257,13 +257,13 @@ Scan adjacent pairs from left to right. Each swap sends the larger value to the 
 
 # Bubble sort · First pass
 
-![First bubble-sort pass. Compare each neighboring pair from left to right. The seven moves right across one, four, and six and ends in the last position.](figures/bubble-pass-1.svg)
+![First pass. Start with 5, 3, 2, 7, 1, 4, 6. Swap 5 with 3, then 5 with 2. Leave 5 and 7 in order. Swap 7 with 1, then 4, then 6. The result is 3, 2, 5, 1, 4, 6, 7.](figures/bubble-pass-1.svg)
 
 <!-- slide -->
 
 # Bubble sort · Second pass
 
-![Second bubble-sort pass. Leave the seven in place. Five moves right across one and four and ends just before six and seven.](figures/bubble-pass-2.svg)
+![Second pass. Start with 3, 2, 5, 1, 4, 6, 7. Leave 7 fixed at the end. Swap 3 with 2, then later swap 5 with 1 and 5 with 4. The result is 2, 3, 1, 4, 5, 6, 7.](figures/bubble-pass-2.svg)
 
 <!-- slide -->
 
@@ -419,7 +419,7 @@ A 32-bit unsigned integer ranges from 0 to 2^32 - 1 = 4,294,967,295. Common 32-b
 
 The range of int and long depends on the implementation. Query the type you actually use.
 
-```
+```cpp
 #include <limits>
 using IntLimits = std::numeric_limits<int>;
 constexpr auto smallest = IntLimits::lowest();
@@ -434,7 +434,7 @@ For unsigned types, lowest() is zero. digits counts value bits and excludes the 
 
 For IEEE binary32 and binary64, digits10 is 6 and 15, respectively. The floating-point formats used by C++ types depend on the implementation.
 
-```
+```cpp
 #include <limits>
 using Limits = std::numeric_limits<double>;
 constexpr auto digits = Limits::digits10;
@@ -484,7 +484,7 @@ Build this course's programs in C++17 mode.
 
 # Hello, world
 
-```
+```cpp
 #include <iostream>
 
 int main() {
@@ -500,14 +500,14 @@ Save as hello.cpp. Compile and run it using the commands on the next slide.
 
 Clang or GCC
 
-```
+```sh
 c++ -std=c++17 -Wall -Wextra hello.cpp -o hello
 ./hello
 ```
 
 MSVC Developer Command Prompt
 
-```
+```bat
 cl /std:c++17 /EHsc /W4 hello.cpp
 hello.exe
 ```
