@@ -271,18 +271,7 @@ Fill by increasing length. Time and memory are both O(n^2).
 
 # Minimum insertions · Tabulation
 
-```cpp
-for (int len = 2; len <= n; ++len) {
-    for (int l = 0; l + len <= n; ++l) {
-        int r = l + len - 1;
-        if (s[l] == s[r]) {
-            dp[l][r] = len == 2 ? 0 : dp[l + 1][r - 1];
-        } else {
-            dp[l][r] = 1 + std::min(dp[l + 1][r], dp[l][r - 1]);
-        }
-    }
-}
-```
+<!-- snippet {"example": "minimum_palindrome_insertions.cpp", "start": "std::size_t minimum_palindrome_insertions", "stop": "int main"} -->
 
 Initialize the diagonal to zero. All the dependencies are shorter intervals.
 
@@ -324,18 +313,7 @@ Add one for every true interval. Equal text at different positions still counts 
 
 # Palindromic substrings · C++
 
-```cpp
-long long count = 0;
-for (int len = 1; len <= n; ++len) {
-    for (int l = 0; l + len <= n; ++l) {
-        int r = l + len - 1;
-        palindrome[l][r] = s[l] == s[r] &&
-            (len <= 2 || palindrome[l + 1][r - 1]);
-        if (palindrome[l][r]) ++count;
-    }
-}
-std::cout << count << '\n';
-```
+<!-- snippet {"example": "palindromic_substrings.cpp", "start": "long long count_palindromic_substrings", "stop": "int main"} -->
 
 <!-- slide -->
 

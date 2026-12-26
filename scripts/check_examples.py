@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile the published examples and check their inputs and outputs."""
 
+from itertools import combinations, product
 import os
 from pathlib import Path
 import shlex
@@ -10,6 +11,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTIONS = (ROOT / "courses", ROOT / "training-camps")
 SHP = Path("courses/science-honors-program/fall-2026")
+DP_EXAMPLES = Path("training-camps/mexico-2026/dynamic-programming/examples")
 
 
 def shp_example(session, filename):
@@ -32,6 +34,35 @@ def palindromic_squares(base):
 
 def chain_tree_input(nodes):
     return f"{nodes}\n" + "".join(f"{v} {v + 1}\n" for v in range(1, nodes))
+
+
+def brute_palindromic_substrings(text):
+    count = 0
+    for start in range(len(text)):
+        for end in range(start + 1, len(text) + 1):
+            substring = text[start:end]
+            if substring == substring[::-1]:
+                count += 1
+    return count
+
+
+def brute_minimum_palindrome_insertions(text):
+    # The minimum insertions equal the number of characters outside a longest
+    # palindromic subsequence. Enumerate subsequences without the interval DP.
+    for length in range(len(text), -1, -1):
+        for subsequence in combinations(text, length):
+            if subsequence == subsequence[::-1]:
+                return len(text) - length
+
+
+def palindrome_cases(expected):
+    texts = [
+        "".join(chars)
+        for length in range(6)
+        for chars in product("abc", repeat=length)
+    ]
+    texts.extend(("mbadm", "racecar", "a b a", "abcdefgh"))
+    return [(f"{text}\n", f"{expected(text)}\n") for text in texts]
 
 
 CASES = {
@@ -62,7 +93,7 @@ CASES = {
     shp_example(3, "maximum_multiple_sum"): [
         ("99\n" + "".join(f"{n}\n" for n in range(2, 101)), "2\n3\n" + "2\n" * 97),
     ],
-    Path("training-camps/mexico-2026/dynamic-programming/examples/tree_diameter.cpp"): [
+    DP_EXAMPLES / "tree_diameter.cpp": [
         ("1\n", "0\n"),
         ("2\n1 2\n", "1\n"),
         ("5\n1 2\n1 3\n3 4\n3 5\n", "3\n"),
@@ -70,6 +101,10 @@ CASES = {
         ("6\n1 2\n2 3\n2 4\n4 5\n5 6\n", "4\n"),
         (chain_tree_input(200_000), "199999\n"),
     ],
+    DP_EXAMPLES / "minimum_palindrome_insertions.cpp": palindrome_cases(
+        brute_minimum_palindrome_insertions
+    ),
+    DP_EXAMPLES / "palindromic_substrings.cpp": palindrome_cases(brute_palindromic_substrings),
 }
 
 
@@ -98,7 +133,10 @@ def main():
                     text=True, timeout=10,
                 )
                 if result.stdout != expected:
-                    raise SystemExit(f"{source}, case {number}: unexpected output {result.stdout!r}")
+                    raise SystemExit(
+                        f"{source}, case {number}, input starts with {stdin[:80]!r}: "
+                        f"expected {expected!r}, got {result.stdout!r}"
+                    )
     print(f"Passed {sum(map(len, CASES.values()))} cases across {len(CASES)} C++17 examples.")
 
 
