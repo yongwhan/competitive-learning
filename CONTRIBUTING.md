@@ -22,6 +22,8 @@ Stage new Markdown or PDF paths before running the checker, which reads the Git 
 
 A separate weekly [external link workflow](.github/workflows/external-links.yml) checks HTTP links in Markdown and PDF annotations. To run it locally, use `python scripts/check_links.py --external`. Confirm manual-review results in a signed-out browser before changing a link, since a judge can block automated requests. Record the result and any public fallback in the [external-link review log](EXTERNAL_LINKS.md). Repeated HTTP 404 or 410 responses fail the external check.
 
+Use the [workflow rehearsal checklist](WORKFLOW_VALIDATION.md) when changing the first-session or workshop instructions.
+
 ## Where materials belong
 
 - Put course materials under their course, term, and session in [courses](courses/). Keep the session notes, `examples/`, `deck.md`, and any figures together.
