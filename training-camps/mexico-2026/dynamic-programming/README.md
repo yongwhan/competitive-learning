@@ -4,7 +4,7 @@ This two-hour workshop uses the [Training Camp México slides](../../../TCMX_202
 
 Studying independently? Use the [two-hour self-study guide](self-study.md) and [answer key](answers.md).
 
-[Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Training Camp México 2026](../)
+[Facilitator notes](facilitator.md) · [Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Training Camp México 2026](../)
 
 | Time | Slides and activity | Core task | Stretch task |
 | --- | --- | --- | --- |

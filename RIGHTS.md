@@ -43,7 +43,7 @@ Earlier revisions retain the terms applicable to those editions. They may contai
 | Contest 4 [judge index](training-camps/mexico-2026/contest-04/README.md) and [text editorial](training-camps/mexico-2026/contest-04/editorial.md) | Mixed or source-based | The explanations are in this repository. Use the index for the original Codeforces statements and their credits. |
 | [Problem-set guide](problem-sets/README.md), [curriculum guide](curriculum/README.md), [resource index](resources/README.md), and [Columbia course index](courses/columbia/README.md) | Repository-authored guides with external references | Local curation, hints, and descriptions follow the repository-authored policy. The destinations themselves follow the external-reference policy. |
 
-The [recursion and memoization bridge](courses/science-honors-program/fall-2026/dp-bridge.md) is repository-authored. The [local SHP exercises and test fixtures](problem-sets/local/) are repository-authored and follow the teaching-material license.
+The [DP facilitator notes](training-camps/mexico-2026/dynamic-programming/facilitator.md) and the [recursion and memoization bridge](courses/science-honors-program/fall-2026/dp-bridge.md) are repository-authored. The [local SHP exercises and test fixtures](problem-sets/local/) are repository-authored and follow the teaching-material license.
 
 ## Code and source files
 
