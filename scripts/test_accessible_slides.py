@@ -6,9 +6,10 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from pypdf import PdfReader
+from pypdf.generic import ArrayObject
 from weasyprint import HTML
 
-from build_slides import stabilize_table_headers
+from build_slides import render_slides, stabilize_table_headers, tag_code_listings
 from check_accessible_slides import ExpectedOrder, compact, pdf_reading_order
 
 
@@ -43,6 +44,50 @@ class AccessibleSlidesTest(unittest.TestCase):
             for _ in range(2)
         ]
         self.assertEqual(first, second)
+
+    def test_labeled_listings_and_row_headers_export_to_pdf(self):
+        page = """# Sample
+
+<!-- row headers -->
+
+| Problem | Rating |
+| --- | ---: |
+| A | 800 |
+
+```cpp
+return 0;
+```
+
+```
+sample output
+```
+"""
+        fragment, = render_slides(Path("deck.md"), [page])
+        html = f'<!doctype html><html lang="en"><title>Sample</title><body>{fragment}</body></html>'
+
+        def finish_tags(document, pdf):
+            stabilize_table_headers(document, pdf)
+            tag_code_listings(pdf, 1)
+
+        pdf = PdfReader(BytesIO(HTML(string=html).write_pdf(pdf_variant="pdf/ua-1", finisher=finish_tags)))
+
+        def elements(item):
+            item = item.get_object()
+            if isinstance(item, ArrayObject):
+                for child in item:
+                    yield from elements(child)
+            elif isinstance(item, dict):
+                yield item
+                if "/K" in item:
+                    yield from elements(item["/K"])
+
+        tags = list(elements(pdf.root_object["/StructTreeRoot"]["/K"]))
+        self.assertEqual(sum(tag.get("/S") == "/Code" for tag in tags), 1)
+        headers = [tag["/ID"] for tag in tags if tag.get("/S") == "/TH"]
+        cell, = (tag for tag in tags if tag.get("/S") == "/TD")
+        self.assertEqual(cell["/A"]["/Headers"], [headers[2], headers[1]])
+        text, _, _ = pdf_reading_order(pdf)
+        self.assertIn("return0;sampleoutput", compact("".join(text[0])))
 
     def test_source_figure_without_alt_text_fails(self):
         with self.assertRaisesRegex(ValueError, "alt description"):

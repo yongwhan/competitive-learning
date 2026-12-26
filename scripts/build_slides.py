@@ -19,8 +19,20 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTIONS = (ROOT / "courses", ROOT / "training-camps")
 STYLES = Path(__file__).with_name("slides.css")
 SLIDE_BREAK = re.compile(r"(?m)^<!-- slide -->[ \t]*$")
+ROW_HEADERS = "<!-- row headers -->"
+CODE_LISTING = '<div class="code-listing">'
 SNIPPET = re.compile(r"(?m)^<!-- snippet (\{[^\n]+\}) -->$")
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
+
+
+def render_fence(tokens, index, options, env):
+    html = MARKDOWN.renderer.fence(tokens, index, options, env)
+    if tokens[index].info.strip() in {"cpp", "sh", "bat", "pseudocode"}:
+        return CODE_LISTING + html + "</div>\n"
+    return html
+
+
+MARKDOWN.renderer.rules["fence"] = render_fence
 
 
 def slide_sources():
@@ -46,11 +58,36 @@ def example_snippet(match, collection):
     return "```cpp\n" + "\n".join(lines[start:stop]).rstrip() + "\n```"
 
 
+def scope_table_headers(tokens, row_headers):
+    in_body = False
+    first_column = False
+    for token in tokens:
+        if token.type == "tbody_open":
+            in_body = True
+        elif token.type == "tbody_close":
+            in_body = False
+        elif token.type == "tr_open":
+            first_column = True
+        elif token.type == "th_open":
+            token.attrSet("scope", "col")
+        elif token.type == "td_open":
+            if row_headers and in_body and first_column:
+                token.type, token.tag = "th_open", "th"
+                token.attrSet("scope", "row")
+        elif token.type == "td_close":
+            if row_headers and in_body and first_column:
+                token.type, token.tag = "th_close", "th"
+            first_column = False
+
+
 def render_slides(source, pages):
     slides = []
     for number, page in enumerate(pages, 1):
         markdown = SNIPPET.sub(lambda match: example_snippet(match, source.parent), page)
+        row_headers = ROW_HEADERS in markdown.splitlines()
+        markdown = markdown.replace(ROW_HEADERS, "") if row_headers else markdown
         tokens = MARKDOWN.parse(markdown)
+        scope_table_headers(tokens, row_headers)
         if not tokens or tokens[0].type != "heading_open" or tokens[0].tag != "h1":
             raise ValueError(f"{source} slide {number}: start the slide with one Markdown title")
         if sum(token.type == "heading_open" and token.tag == "h1" for token in tokens) != 1:
@@ -58,7 +95,6 @@ def render_slides(source, pages):
         if number > 1:
             tokens[0].tag = tokens[2].tag = "h2"
         body = MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
-        body = body.replace("<th>", '<th scope="col">').replace("<th style", '<th scope="col" style')
         slides.append(body)
     return slides
 
@@ -119,6 +155,16 @@ def stabilize_table_headers(_document, pdf):
         attr["Headers"] = Array(headers[identifier.string] for identifier in attr["Headers"])
 
 
+def tag_code_listings(pdf, expected):
+    # WeasyPrint emits /Div for the explicit code wrappers and treats <pre>
+    # and <code> as nonstructural. Only the code renderer emits div elements.
+    listings = [obj for obj in pdf.objects if isinstance(obj, dict) and obj.get("S") == "/Div"]
+    if len(listings) != expected:
+        raise ValueError(f"Expected {expected} code wrappers, found {len(listings)}")
+    for listing in listings:
+        listing["S"] = "/Code"
+
+
 def build(source, output_directory):
     manifest, metadata, pages = read_deck(source)
     rendered = render_slides(source, pages)
@@ -135,7 +181,12 @@ def build(source, output_directory):
         raise ValueError(f"{source}: expected {len(pages)} PDF pages, got {len(document.pages)}. "
                          + "; ".join(problems[:5]))
     target = output_directory / manifest["pdf"]
-    output = document.write_pdf(zoom=zoom, pdf_variant="pdf/ua-1", finisher=stabilize_table_headers)
+
+    def finish_tags(document, pdf):
+        stabilize_table_headers(document, pdf)
+        tag_code_listings(pdf, html.count(CODE_LISTING))
+
+    output = document.write_pdf(zoom=zoom, pdf_variant="pdf/ua-1", finisher=finish_tags)
     with NamedTemporaryFile(dir=output_directory, suffix=".pdf", delete=False) as stream:
         temporary = Path(stream.name)
         try:

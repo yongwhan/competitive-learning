@@ -49,7 +49,7 @@ Modulo 1,000,000,007, this takes O(log n) time for n &gt;= 2 and O(1) matrices.
 
 # Fibonacci: the essential C++
 
-```
+```cpp
 constexpr long long MOD = 1'000'000'007;
 struct Mat { long long a, b, c, d; };
 Mat mul(Mat x, Mat y) {
@@ -191,7 +191,7 @@ A leaf starts with the empty product, which is 1 before reduction. Each edge par
 
 A leaf contributes one connected set containing itself. At each internal node, choose independently for each child: omit its branch, or include a connected set containing that child.
 
-```
+```pseudocode
 for v in reverse(parent_first_order):
     ways[v] = 1 % M
     for u in children(v):
@@ -227,7 +227,7 @@ Choosing the parent changes which child choices are legal, so use two states.
 
 If v is taken, skip every child. If v is skipped, choose each child's larger state. A leaf has skip = 0 and take = 1.
 
-```
+```pseudocode
 for v in reverse(parent_first_order):
     skip[v] = 0
     take[v] = 1
@@ -273,7 +273,7 @@ Fill by increasing length. Time and memory are both O(n^2).
 
 <!-- snippet {"example": "minimum_palindrome_insertions.cpp", "start": "std::size_t minimum_palindrome_insertions", "stop": "int main"} -->
 
-Initialize the diagonal to zero. All the dependencies are shorter intervals.
+Keep single characters at cost zero. For matching endpoints, look inside them. Otherwise, add one to the smaller cost of dropping either endpoint.
 
 <!-- slide -->
 
@@ -289,15 +289,17 @@ Count palindromes by occurrence. In `ababa`, the text `aba` occurs at positions 
 
 pal[l][r] is true when the endpoints match and the length is at most two or the inside interval is palindromic.
 
-```
-      r:  0  1  2  3  4
-      s:  a  b  a  b  a
-l = 0     1  0  1  0  1
-l = 1        1  0  1  0
-l = 2           1  0  1
-l = 3              1  0
-l = 4                 1
-```
+A dash marks an unused cell where the end index precedes the start.
+
+<!-- row headers -->
+
+| Start index | End 0 (a) | End 1 (b) | End 2 (a) | End 3 (b) | End 4 (a) |
+| --- | --- | --- | --- | --- | --- |
+| Start 0 (a) | Yes | No | Yes | No | Yes |
+| Start 1 (b) | — | Yes | No | Yes | No |
+| Start 2 (a) | — | — | Yes | No | Yes |
+| Start 3 (b) | — | — | — | Yes | No |
+| Start 4 (a) | — | — | — | — | Yes |
 
 Fill by increasing interval length. The table has nine true entries: five of length 1, three of length 3, and one of length 5.
 
@@ -312,6 +314,8 @@ Add one for every true interval. Equal text at different positions still counts 
 <!-- slide -->
 
 # Palindromic substrings · C++
+
+Count matching pairs and single letters directly. For longer intervals, also check the stored result for the interior.
 
 <!-- snippet {"example": "palindromic_substrings.cpp", "start": "long long count_palindromic_substrings", "stop": "int main"} -->
 
