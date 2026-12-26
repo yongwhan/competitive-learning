@@ -2,6 +2,8 @@
 
 Try the judge task before revealing its hint or consulting the reference. For each problem, write a small test and justify the running time. For longer sequences, use [ICPC University’s practice index](https://u.icpc.global/problems/) and [mapped starter set](https://u.icpc.global/problems/starter-set/).
 
+For offline feedback on your own executable, try the [three local SHP practice exercises](local/).
+
 ## Session 1: Complexity and basic I/O
 
 If Codeforces shows a browser challenge or asks you to sign in, use [signed-out Session 1 practice](#signed-out-session-1-practice).
