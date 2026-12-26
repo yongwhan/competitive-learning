@@ -28,9 +28,35 @@ jobs:
           CXX: ${{ matrix.compiler }}
       - if: matrix.compiler == 'g++'
         run: |
-          python -m pip install -r scripts/requirements-slides.txt
-          python scripts/check_links.py --preserve-from b1e1c6ce844d2808e4344ec3f80b127859ccf539
+          python -m pip install -r scripts/requirements.txt
+          python scripts/check_links.py --preserve-from 0807d38c44e5d66f0ba436d44bde619d293867da
           python scripts/sync_legacy_files.py --check
-          python -m unittest discover -s scripts -p 'test_*.py'
-          python scripts/build_slides.py
+          python -m unittest discover -s scripts -p 'test_check_links.py'
+
+  accessible-pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Build the tagged PDF toolchain
+        run: docker build --platform linux/amd64 -t competitive-learning-slides -f scripts/slides.Dockerfile .
+      - name: Verify the published tags, reading order, and original PDF targets
+        run: |
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo" competitive-learning-slides scripts/check_accessible_slides.py \
+            --preserve-from 0807d38c44e5d66f0ba436d44bde619d293867da
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo" competitive-learning-slides -m unittest discover -s scripts -p 'test_accessible_slides.py'
+      - name: Rebuild the tagged decks and check reproducibility
+        run: |
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo" competitive-learning-slides scripts/build_slides.py
           git diff --exit-code -- '*.pdf'
+      - name: Validate PDF/UA-1 with veraPDF
+        run: |
+          mapfile -d '' -t decks < <(git ls-files -z -- '*.pdf')
+          docker run --rm --platform linux/amd64 -v "$PWD:/repo:ro" -w /repo \
+            verapdf/cli@sha256:c41b98f5d8617c5bc160862504899be4abbbc9956d9efd1cfe0148b86443c8e3 \
+            --flavour ua1 --format text "${decks[@]}"

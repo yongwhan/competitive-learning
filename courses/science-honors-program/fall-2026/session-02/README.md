@@ -2,7 +2,7 @@
 
 Use this text companion with [the slides](../../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%202.pdf). Choose a container by the operations your program needs, then trace BFS and DFS on the same graph.
 
-[Slide source](slides.json) · [Fall 2026 sessions](../)
+[Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Fall 2026 sessions](../)
 
 ## Container exercises · Slides 3–17
 

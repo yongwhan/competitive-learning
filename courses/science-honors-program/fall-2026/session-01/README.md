@@ -2,7 +2,7 @@
 
 Use this text companion with [the slides](../../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%201.pdf). You should be able to explain a time and space bound, trace an in-place sort, and build a C++17 program.
 
-[Slide source](slides.json) · [Fall 2026 sessions](../)
+[Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Fall 2026 sessions](../)
 
 ## Complexity and recurrence · Slides 7–18
 

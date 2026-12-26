@@ -2,7 +2,7 @@
 
 Use the original judge links to upsolve. After making an attempt, read the relevant [PDF editorial](../../../Training_Camp_Mexico_2026___Contest_4___Div_C___Editorial.pdf) page or open the text explanation.
 
-[Slide source](slides.json) · [Training Camp México 2026](../)
+[Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Training Camp México 2026](../)
 
 | Camp | Original judge problem | Topic | Explanation |
 | --- | --- | --- | --- |

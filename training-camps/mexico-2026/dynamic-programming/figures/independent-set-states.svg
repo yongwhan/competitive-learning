@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" font-family="Liberation Sans, sans-serif">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#375c7c"/></marker></defs>
+<text x="115" y="21" font-size="18" text-anchor="middle" fill="#12263c">Take v</text>
+<text x="310" y="21" font-size="18" text-anchor="middle" fill="#12263c">Skip v</text>
+<path d="M 104.23495756562653 68.15727408645645 L 82.66475580514525 94.52085401593358" fill="none" stroke="#375c7c" stroke-width="2"/>
+<path d="M 125.76504243437347 68.15727408645645 L 147.33524419485474 94.52085401593358" fill="none" stroke="#375c7c" stroke-width="2"/>
+<path d="M 299.23495756562653 68.15727408645645 L 277.66475580514526 94.52085401593358" fill="none" stroke="#375c7c" stroke-width="2"/>
+<path d="M 320.76504243437347 68.15727408645645 L 342.33524419485474 94.52085401593358" fill="none" stroke="#375c7c" stroke-width="2"/>
+<circle cx="115" cy="55" r="17" fill="#ffe6b7" stroke="#375c7c" stroke-width="2"/>
+<text x="115" y="61" font-size="18" text-anchor="middle" fill="#12263c">v</text>
+<circle cx="70" cy="110" r="17" fill="#e9f3fa" stroke="#375c7c" stroke-width="2"/>
+<text x="70" y="116" font-size="18" text-anchor="middle" fill="#12263c">a</text>
+<circle cx="160" cy="110" r="17" fill="#e9f3fa" stroke="#375c7c" stroke-width="2"/>
+<text x="160" y="116" font-size="18" text-anchor="middle" fill="#12263c">b</text>
+<circle cx="310" cy="55" r="17" fill="#e9f3fa" stroke="#375c7c" stroke-width="2"/>
+<text x="310" y="61" font-size="18" text-anchor="middle" fill="#12263c">v</text>
+<circle cx="265" cy="110" r="17" fill="#ffe6b7" stroke="#375c7c" stroke-width="2"/>
+<text x="265" y="116" font-size="18" text-anchor="middle" fill="#12263c">a</text>
+<circle cx="355" cy="110" r="17" fill="#e9f3fa" stroke="#375c7c" stroke-width="2"/>
+<text x="355" y="116" font-size="18" text-anchor="middle" fill="#12263c">b</text>
+</svg>

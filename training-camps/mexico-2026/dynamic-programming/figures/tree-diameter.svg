@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="153" viewBox="0 0 400 153" font-family="Liberation Sans, sans-serif">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#375c7c"/></marker></defs>
+<path d="M 196.9954877165793 29.99153371616972 L 137.65236739225963 61.598195628035626" fill="none" stroke="#af5000" stroke-width="4"/>
+<path d="M 227.0401002451651 29.924353892613873 L 287.3057644174528 61.67723071457192" fill="none" stroke="#375c7c" stroke-width="2"/>
+<path d="M 212.0 39.0 L 212.0 50.0" fill="none" stroke="#af5000" stroke-width="4"/>
+<path d="M 107.75028009675535 82.78746632199014 L 81.41143518028782 108.13239256236454" fill="none" stroke="#af5000" stroke-width="4"/>
+<path d="M 293.09878601425703 83.13923826545783 L 269.00142821852114 107.71854321710843" fill="none" stroke="#375c7c" stroke-width="2"/>
+<path d="M 212.0 87.0 L 212.0 104.0" fill="none" stroke="#af5000" stroke-width="4"/>
+<circle cx="212" cy="22" r="17" fill="#ffe6b7" stroke="#375c7c" stroke-width="2"/>
+<text x="212" y="28" font-size="18" text-anchor="middle" fill="#12263c">r</text>
+<circle cx="120" cy="71" r="17" fill="#ffe6b7" stroke="#375c7c" stroke-width="2"/>
+<text x="120" y="77" font-size="18" text-anchor="middle" fill="#12263c">a</text>
+<circle cx="305" cy="71" r="17" fill="#e9f3fa" stroke="#375c7c" stroke-width="2"/>
+<text x="305" y="77" font-size="18" text-anchor="middle" fill="#12263c">b</text>
+<circle cx="67" cy="122" r="17" fill="#ffe6b7" stroke="#375c7c" stroke-width="2"/>
+<text x="67" y="128" font-size="18" text-anchor="middle" fill="#12263c">c</text>
+<circle cx="212" cy="70" r="17" fill="#ffe6b7" stroke="#375c7c" stroke-width="2"/>
+<text x="212" y="76" font-size="18" text-anchor="middle" fill="#12263c">d</text>
+<circle cx="255" cy="122" r="17" fill="#e9f3fa" stroke="#375c7c" stroke-width="2"/>
+<text x="255" y="128" font-size="18" text-anchor="middle" fill="#12263c">e</text>
+<circle cx="212" cy="124" r="17" fill="#ffe6b7" stroke="#375c7c" stroke-width="2"/>
+<text x="212" y="130" font-size="18" text-anchor="middle" fill="#12263c">f</text>
+</svg>
