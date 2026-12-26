@@ -12,3 +12,5 @@ Teaching materials for algorithms and competitive programming by Christian Yongw
 [Algorithm reference](https://github.com/yongwhan/competitive-programming-library) · [Practice solutions](https://github.com/yongwhan/competitive-programming-solutions) · [Teaching website](https://www.yongwhan.io/teaching)
 
 The PDF URLs are stable. Follow problem and source credits in the materials, and check the applicable permissions before redistributing them.
+
+For my current résumé, use the [website résumé page](https://www.yongwhan.io/resume). The July 2026 PDF is available in this repository's history.
