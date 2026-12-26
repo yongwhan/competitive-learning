@@ -1,5 +1,103 @@
 {
   "pdf": "TCMX_2026___DP___Div_C.pdf",
   "label": "TRAINING CAMP MEXICO 2026 / DIVISION C / DYNAMIC PROGRAMMING",
-  "pages": {}
+  "pages": {
+    "5": {
+      "title": "Exponentiate the Fibonacci transition",
+      "blocks": [
+        "Let M be the 2 by 2 matrix with rows (1, 1) and (1, 0). Applying M to the column (F(k+1), F(k)) advances the pair by one.",
+        "Apply M^n to (1, 0) to get (F(n+1), F(n)). When n = 0, M^0 is the identity and the second entry is 0.",
+        "For n = 13 = 1101 in binary, multiply M^8, M^4, and M. Square the base and read one bit per iteration.",
+        "Modulo 1,000,000,007, this takes O(log n) time for n >= 2 and O(1) matrices."
+      ]
+    },
+    "6": {
+      "title": "Fibonacci: the essential C++",
+      "blocks": [
+        {
+          "code": "constexpr long long MOD = 1'000'000'007;\nstruct Mat { long long a, b, c, d; };\nMat mul(Mat x, Mat y) {\n    return {(x.a*y.a + x.b*y.c) % MOD,\n            (x.a*y.b + x.b*y.d) % MOD,\n            (x.c*y.a + x.d*y.c) % MOD,\n            (x.c*y.b + x.d*y.d) % MOD};\n}\nlong long fib(long long n) {\n    Mat r{1, 0, 0, 1}, x{1, 1, 1, 0};\n    for (; n > 0; n >>= 1) {\n        if (n & 1) r = mul(r, x);\n        x = mul(x, x);\n    }\n    return r.b;\n}",
+          "font_size": 13
+        }
+      ]
+    },
+    "11": {
+      "title": "Why matrix exponentiation is logarithmic",
+      "blocks": [
+        "For positive n, the binary representation has floor(log2(n)) + 1 bits. Each loop iteration consumes one bit, so there are that many iterations.",
+        "When n = 0, the loop runs zero times and the accumulator stays the identity.",
+        "Linear Fibonacci advances the index by one. Binary exponentiation squares the transition matrix to get powers 1, 2, 4, 8, and so on."
+      ]
+    },
+    "14": {
+      "title": "Build a parent-first order",
+      "blocks": [
+        "Start at vertex 0 in a nonempty tree. Record each parent and iterate the growing order. Reversing it puts every child before its parent.",
+        {
+          "example": "tree_diameter.cpp",
+          "start": "std::vector<int> parent_first_order",
+          "stop": "int tree_diameter",
+          "font_size": 12.5
+        }
+      ]
+    },
+    "16": {
+      "title": "Tree diameter: combine two legs",
+      "blocks": [
+        "height[v] is the largest distance from v down to a leaf in its rooted subtree. A leaf starts at zero.",
+        "Each child u offers a leg of length 1 + height[u]. Scan the children and pair the new leg with the longest one seen so far, or with zero when there is no prior leg.",
+        "Every path has a unique highest vertex. The two sides of a path through that vertex come from distinct child branches, or one endpoint is the vertex itself.",
+        "Take the maximum sum across all vertices. Time O(n). Extra space O(n) for parents, order, and heights."
+      ]
+    },
+    "17": {
+      "title": "Tree diameter: iterative C++17",
+      "blocks": [
+        {
+          "example": "tree_diameter.cpp",
+          "start": "int tree_diameter",
+          "stop": "int main",
+          "font_size": 12.5
+        }
+      ]
+    },
+    "20": {
+      "title": "Rooted subtrees: evaluate in reverse order",
+      "blocks": [
+        "A leaf contributes one connected set containing itself. At each internal node, choose independently for each child: omit its branch, or include a connected set containing that child.",
+        {
+          "code": "for v in reverse(parent_first_order):\n    ways[v] = 1 % M\n    for u in children(v):\n        ways[v] = ways[v] * ((1 + ways[u]) % M) % M\nanswer = ways[root]"
+        },
+        "M must be positive. With M <= 1,000,000,007, signed 64-bit arithmetic fits the reduced product. Use a wider or overflow-safe multiply for larger moduli."
+      ]
+    },
+    "23": {
+      "title": "Independent set: evaluate in reverse order",
+      "blocks": [
+        "If v is taken, skip every child. If v is skipped, choose each child's larger state. A leaf has skip = 0 and take = 1.",
+        {
+          "code": "for v in reverse(parent_first_order):\n    skip[v] = 0\n    take[v] = 1\n    for u in children(v):\n        skip[v] += max(skip[u], take[u])\n        take[v] += skip[u]\nanswer = max(skip[root], take[root])"
+        },
+        "Each edge is processed once in the combine step. Time and auxiliary space are both O(n)."
+      ]
+    },
+    "26": {
+      "title": "Minimum insertions: include the empty base case",
+      "blocks": [
+        "dp[l][r] is the minimum insertions for the inclusive substring from l to r. An empty or single-character substring needs zero insertions.",
+        "If s[l] == s[r], match the endpoints and use dp[l+1][r-1]. A matching pair of length two uses the empty base case.",
+        "Otherwise, insert a copy of one endpoint at the opposite end. Use 1 + min(dp[l+1][r], dp[l][r-1]).",
+        "Fill by increasing length. Time and memory are both O(n^2)."
+      ]
+    },
+    "29": {
+      "title": "Palindrome table for ababa",
+      "blocks": [
+        "pal[l][r] is true when the endpoints match and the length is at most two or the inside interval is palindromic.",
+        {
+          "code": "      r:  0  1  2  3  4\n      s:  a  b  a  b  a\nl = 0     1  0  1  0  1\nl = 1        1  0  1  0\nl = 2           1  0  1\nl = 3              1  0\nl = 4                 1"
+        },
+        "Fill by increasing interval length. The table has nine true entries: five of length 1, three of length 3, and one of length 5."
+      ]
+    }
+  }
 }

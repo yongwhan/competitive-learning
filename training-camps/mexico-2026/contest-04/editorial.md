@@ -12,7 +12,7 @@ Form the maximum number of disjoint pairs that sum to k. This bounds the number 
 
 ## C. Prefix Min and Suffix Max
 
-Mark each value that is a prefix minimum or a suffix maximum. If a value is neither, a smaller value exists to the left and a larger one to the right. While the value survives, operations confined to either side preserve such a witness, and an operation spanning it discards it. For sufficiency, collapse the side on which the value is extreme first, then reduce the other side to one value and choose the final whole-array min or max that preserves the target. Two scans suffice in O(n) time.
+Mark each value that is a prefix minimum or a suffix maximum. If a value is neither, a smaller value exists to the left and a larger one to the right. While the value survives, operations confined to either side preserve such a witness, and an operation spanning it discards it. If the value is a prefix minimum, collapse the prefix through that position. If there are any entries left on the right, collapse them with a suffix maximum. Of the two resulting values, take the whole-array minimum or maximum that preserves the target. The suffix-maximum case is symmetric. Two scans suffice in O(n) time.
 
 ## D. Transfusion
 
@@ -30,7 +30,7 @@ Let S be the total array sum. Deleting positions i and j leaves a value in [x, y
 
 ## G. Cool Partition
 
-Track the distinct values in the prefix and in the current segment. When the two sets become equal, close the segment and clear the segment's set. Cutting earlier than any other legal cut preserves the values required from that earlier segment. The skipped tail moves to the next segment, where it can only add available values. If the last suffix cannot close, merge it into the preceding segment. Time O(n log n) with ordered sets or O(n) using value-indexed marks and counts.
+Track the distinct values in the prefix and in the current segment. When the two sets become equal, close the segment and clear the segment's set. To justify the earliest legal cut, take an optimal partition whose first cut is later. Move the skipped tail into its following segment. That segment already contains every value from the original first segment, so its set stays unchanged. The shortened first segment contains all previously required values, and any value it contains still appears in the following segment. If the last suffix cannot close, merge it into the preceding segment. Time O(n log n) with ordered sets or O(n) using value-indexed marks and counts.
 
 ## H. Digital string maximization
 

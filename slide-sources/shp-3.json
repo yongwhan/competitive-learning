@@ -57,8 +57,8 @@
     "18": {
       "title": "Queens: test the search",
       "blocks": [
-        "A completely open board has 92 arrangements. A board with a fully reserved row has none.",
-        "For a partial test, add a reserved square to a printed arrangement that previously passed. The checker should reject that particular candidate.",
+        "A board with no reserved squares has 92 arrangements. A board with a fully reserved row has none.",
+        "Run the program on the judge's sample board, which has reserved squares. The expected count is 65.",
         {
           "text": "CSES 1624: judge statement and sample",
           "url": "https://cses.fi/problemset/task/1624"
