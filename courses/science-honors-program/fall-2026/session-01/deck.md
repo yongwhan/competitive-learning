@@ -18,14 +18,14 @@ Christian Yongwhan Lim · October 3, 2026
 
 # Teaching and coaching
 
+Christian Yongwhan Lim
+
 - Chief Architect, Probook
 - Director of Internships, ICPC Foundation
 - Head Coach, Columbia ICPC Team
 - Chief Judge, ICPC North America Mid-Central
 - Trainer, ICPC North America Programming Camp and IOI Team Pakistan
 - Adjunct, Columbia CS
-
-![Christian Yongwhan Lim giving a thumbs-up.](figures/instructor.jpg)
 
 [Instructor website](https://www.yongwhan.io)
 

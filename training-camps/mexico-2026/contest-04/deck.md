@@ -200,6 +200,6 @@ Find the invariant, justify the transition, and implement the smallest sufficien
 
 # Gracias
 
-![Training Camp México participants and instructors gather for a group photograph in the lecture hall.](figures/camp-group.jpg)
+Thank you to the participants and instructors of Training Camp México 2026.
 
 Find the invariant. Prove it. Implement it cleanly.
