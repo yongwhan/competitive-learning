@@ -1,0 +1,30 @@
+name: Teaching material correction
+description: Report a suspected error, a broken link, or a lesson that needs clarification.
+title: "[Teaching correction] "
+body:
+  - type: input
+    id: material
+    attributes:
+      label: Lesson or workshop
+      description: Give the material name and a link if available.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Slide, page, section, or example
+      description: Include a stable location so the maintainer can find the material.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What you observed
+      description: Describe the issue, the input or steps you tried, and the result.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Expected result or suggested correction
+      description: Include a source or example if you have one.
