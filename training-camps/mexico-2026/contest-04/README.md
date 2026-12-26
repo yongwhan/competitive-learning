@@ -1,6 +1,6 @@
 # Training Camp México 2026 · Contest 4
 
-Use the original judge links to upsolve. If you cannot reach the judge, start with [local practice for the same techniques](local-practice.md). After making an attempt, read the relevant [PDF editorial](../../../Training_Camp_Mexico_2026___Contest_4___Div_C___Editorial.pdf) page or open the text explanation.
+Use the original judge links to upsolve. If you cannot reach the judge, start with [a local skill exercise for any of A–L](local-practice.md). After making an attempt, read the relevant [PDF editorial](../../../Training_Camp_Mexico_2026___Contest_4___Div_C___Editorial.pdf) page or open the text explanation.
 
 [Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Training Camp México 2026](../)
 

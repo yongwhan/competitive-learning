@@ -4,6 +4,8 @@ Allow about two hours. You should be comfortable with arrays, recursion, and tim
 
 If you are coming from the SHP lessons, check your readiness with the [recursion and memoization bridge](../../../courses/science-honors-program/fall-2026/dp-bridge.md).
 
+Use the [offline checker fixtures](../../../problem-sets/local/#dynamic-programming--four-workshop-blocks) to test your code for any of the four blocks without an account.
+
 ## Objectives
 
 By the end, you should be able to:

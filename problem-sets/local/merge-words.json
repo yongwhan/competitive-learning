@@ -1,0 +1,18 @@
+[
+  {
+    "input": "aba\nba\nabbaa\n",
+    "output": "YES\n"
+  },
+  {
+    "input": "ab\ncd\nbadc\n",
+    "output": "NO\n"
+  },
+  {
+    "input": "a\na\naa\n",
+    "output": "YES\n"
+  },
+  {
+    "input": "aa\nab\naaab\n",
+    "output": "YES\n"
+  }
+]

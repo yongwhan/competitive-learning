@@ -1,0 +1,18 @@
+[
+  {
+    "input": "\n",
+    "output": "0\n"
+  },
+  {
+    "input": "ababa\n",
+    "output": "9\n"
+  },
+  {
+    "input": "aaa\n",
+    "output": "6\n"
+  },
+  {
+    "input": "a b a\n",
+    "output": "7\n"
+  }
+]
