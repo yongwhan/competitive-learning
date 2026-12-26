@@ -41,3 +41,14 @@ The queue processes vertices in increasing distance layers, so first discovery g
 ### Components
 
 The three components are `{0,1,2,3}`, `{4,5}`, and `{6}`. Iterate vertices from 0 through 6 and start searches at 0, 4, and 6. Use one shared visited array so later starts skip every previously reached vertex. Each vertex contributes O(1) discovery work, and each undirected edge appears twice in the adjacency lists. That gives O(V + E) time and O(V) auxiliary space for the visited array and traversal frontier, excluding graph storage.
+
+## Run the graph practice answer
+
+After trying the extension, compare your code with the [C++17 answer](examples/graph_practice_answer.cpp). From this session's directory:
+
+```sh
+c++ -std=c++17 examples/graph_practice_answer.cpp -o graph_practice_answer
+./graph_practice_answer
+```
+
+Paste the exercise input. The answer prints `0 1 1 2 -1 -1 -1` on the first line and `3` on the second. It uses the same standard input format as the traversal example. Each vertex is enqueued once per pass and each edge is examined at most twice per pass, so the total time is O(V + E).
