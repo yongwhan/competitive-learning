@@ -2,6 +2,8 @@
 
 This two-hour workshop uses the [Training Camp México slides](../../../TCMX_2026___DP___Div_C.pdf) and a [text companion](notes.md). Students should be comfortable with recursion, arrays, and asymptotic analysis. By the end, they should be able to define a state, derive dependencies, and justify an evaluation order and time bound.
 
+Studying independently? Use the [two-hour self-study guide](self-study.md) and [answer key](answers.md).
+
 [Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Training Camp México 2026](../)
 
 | Time | Slides and activity | Core task | Stretch task |

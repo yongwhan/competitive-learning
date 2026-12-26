@@ -2,10 +2,10 @@
 
 Introduction to algorithms, taught by Christian Yongwhan Lim. If C++ is new to you, start with the [compiler setup and Hello World](session-01/README.md#build-a-portable-c17-program--slides-3550).
 
-| Date | Session | Slides |
-| --- | --- | --- |
-| October 3 | [01 · Complexity, sorting, and C++ setup](session-01/) | [PDF](../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%201.pdf) |
-| October 10 | [02 · Containers and graph traversal](session-02/) | [PDF](../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%202.pdf) |
-| October 17 | [03 · Complete search](session-03/) | [PDF](../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%203.pdf) |
+| Date | Session | Self-study | Slides |
+| --- | --- | --- | --- |
+| October 3 | [01 · Complexity, sorting, and C++ setup](session-01/) | [Guide](session-01/self-study.md) | [PDF](../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%201.pdf) |
+| October 10 | [02 · Containers and graph traversal](session-02/) | [Guide](session-02/self-study.md) | [PDF](../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%202.pdf) |
+| October 17 | [03 · Complete search](session-03/) | [Guide](session-03/self-study.md) | [PDF](../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%203.pdf) |
 
 Each session collects the lesson notes, examples, slide source, and practice links.
