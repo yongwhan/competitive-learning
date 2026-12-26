@@ -149,15 +149,18 @@ def main():
         raise SystemExit("Missing test cases for: " + ", ".join(map(str, sorted(missing))))
     if stale := CASES.keys() - sources:
         raise SystemExit("Test cases point to missing examples: " + ", ".join(map(str, sorted(stale))))
-    compiler = shlex.split(os.getenv("CXX", "c++"))
+    compiler = shlex.split(os.getenv("CXX", "cl" if os.name == "nt" else "c++"))
+    msvc = Path(compiler[0]).stem.lower() == "cl"
     with TemporaryDirectory() as directory:
         for source in sorted(sources):
-            executable = Path(directory) / source.stem
-            subprocess.run(
-                [*compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
-                 str(ROOT / source), "-o", str(executable)],
-                check=True,
-            )
+            executable = Path(directory) / (source.stem + (".exe" if os.name == "nt" else ""))
+            if msvc:
+                flags = ["/nologo", "/std:c++17", "/EHsc", "/W4", "/WX",
+                         str(ROOT / source), f"/Fe:{executable}"]
+            else:
+                flags = ["-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
+                         str(ROOT / source), "-o", str(executable)]
+            subprocess.run([*compiler, *flags], check=True, cwd=directory)
             for number, (stdin, expected) in enumerate(CASES[source], 1):
                 result = subprocess.run(
                     [executable], input=stdin, check=True, capture_output=True,
