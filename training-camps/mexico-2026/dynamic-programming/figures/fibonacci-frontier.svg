@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="115" viewBox="0 0 430 115" font-family="Liberation Sans, sans-serif">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#375c7c"/></marker></defs>
+<rect x="12" y="42" width="47" height="35" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="35" y="66" font-size="18" text-anchor="middle" fill="#12263c">F0</text>
+<rect x="72" y="42" width="47" height="35" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="95" y="66" font-size="18" text-anchor="middle" fill="#12263c">F1</text>
+<rect x="132" y="42" width="47" height="35" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="155" y="66" font-size="18" text-anchor="middle" fill="#12263c">F2</text>
+<rect x="192" y="42" width="47" height="35" rx="5" fill="#ffe6b7" stroke="#375c7c"/>
+<text x="215" y="66" font-size="18" text-anchor="middle" fill="#12263c">F3</text>
+<rect x="252" y="42" width="47" height="35" rx="5" fill="#ffe6b7" stroke="#375c7c"/>
+<text x="275" y="66" font-size="18" text-anchor="middle" fill="#12263c">F4</text>
+<rect x="312" y="42" width="47" height="35" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="335" y="66" font-size="18" text-anchor="middle" fill="#12263c">F5</text>
+<rect x="372" y="42" width="47" height="35" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="395" y="66" font-size="18" text-anchor="middle" fill="#12263c">F6</text>
+<path d="M 213 41 L 324 25" fill="none" stroke="#375c7c" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 272 41 L 324 25" fill="none" stroke="#375c7c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="231" y="103" font-size="14" text-anchor="middle" fill="#12263c">Current pair</text>
+<text x="337" y="20" font-size="14" text-anchor="middle" fill="#12263c">Next</text>
+</svg>

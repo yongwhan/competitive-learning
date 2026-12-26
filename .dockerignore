@@ -1,0 +1,6 @@
+*
+!scripts/
+scripts/*
+!scripts/slides.Dockerfile
+!scripts/requirements.txt
+!scripts/requirements-slides.txt

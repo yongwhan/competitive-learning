@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="255" height="205" viewBox="0 0 255 205" font-family="Liberation Sans, sans-serif">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#375c7c"/></marker></defs>
+<text x="70" y="19" font-size="13" text-anchor="middle" fill="#12263c">0</text>
+<text x="34" y="44" font-size="13" text-anchor="middle" fill="#12263c">0</text>
+<rect x="56" y="28" width="27" height="25" rx="5" fill="#ffe6b7" stroke="#375c7c"/>
+<rect x="87" y="28" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<rect x="118" y="28" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<rect x="149" y="28" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<rect x="180" y="28" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="101" y="19" font-size="13" text-anchor="middle" fill="#12263c">1</text>
+<text x="34" y="72" font-size="13" text-anchor="middle" fill="#12263c">1</text>
+<rect x="87" y="56" width="27" height="25" rx="5" fill="#ffe6b7" stroke="#375c7c"/>
+<rect x="118" y="56" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<rect x="149" y="56" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<rect x="180" y="56" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="132" y="19" font-size="13" text-anchor="middle" fill="#12263c">2</text>
+<text x="34" y="100" font-size="13" text-anchor="middle" fill="#12263c">2</text>
+<rect x="118" y="84" width="27" height="25" rx="5" fill="#ffe6b7" stroke="#375c7c"/>
+<rect x="149" y="84" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<rect x="180" y="84" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="163" y="19" font-size="13" text-anchor="middle" fill="#12263c">3</text>
+<text x="34" y="128" font-size="13" text-anchor="middle" fill="#12263c">3</text>
+<rect x="149" y="112" width="27" height="25" rx="5" fill="#ffe6b7" stroke="#375c7c"/>
+<rect x="180" y="112" width="27" height="25" rx="5" fill="#e9f3fa" stroke="#375c7c"/>
+<text x="194" y="19" font-size="13" text-anchor="middle" fill="#12263c">4</text>
+<text x="34" y="156" font-size="13" text-anchor="middle" fill="#12263c">4</text>
+<rect x="180" y="140" width="27" height="25" rx="5" fill="#ffe6b7" stroke="#375c7c"/>
+<text x="125" y="184" font-size="15" text-anchor="middle" fill="#12263c">Increasing length</text>
+<path d="M 57 194 L 210 194" fill="none" stroke="#375c7c" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

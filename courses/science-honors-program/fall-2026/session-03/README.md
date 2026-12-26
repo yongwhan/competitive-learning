@@ -2,7 +2,7 @@
 
 Use this text companion with [the slides](../../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%203.pdf). List the candidates, justify that the list covers every possible answer, and budget the cost of checking each one.
 
-[Slide source](slides.json) · [Fall 2026 sessions](../)
+[Editable slide deck](deck.md) · [Archived slide-source manifest](slides.json) · [Fall 2026 sessions](../)
 
 ## Palindromic Squares · Slides 5–10
 

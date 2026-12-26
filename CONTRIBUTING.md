@@ -15,7 +15,7 @@ python -m pip install -r scripts/requirements.txt
 git add path/to/changed-markdown.md
 python scripts/check_links.py
 python scripts/check_examples.py
-python -m unittest discover -s scripts -p 'test_*.py'
+python -m unittest discover -s scripts -p 'test_check_links.py'
 ```
 
 Stage new Markdown or PDF paths before running the checker, which reads the Git index to find files. Use `CXX=clang++` or `CXX=g++` to choose a compiler. Examples are single-file programs. Build one with `c++ -std=c++17 courses/science-honors-program/fall-2026/session-01/examples/bubble_sort.cpp -o bubble_sort` and give it a count followed by that many integers.
@@ -24,24 +24,28 @@ A separate weekly [external link workflow](.github/workflows/external-links.yml)
 
 ## Where materials belong
 
-- Put course materials under their course, term, and session in [courses](courses/). Keep the session notes, `examples/`, and `slides.json` together.
+- Put course materials under their course, term, and session in [courses](courses/). Keep the session notes, `examples/`, `deck.md`, and any figures together.
 - Put camp materials under their camp and activity in [training-camps](training-camps/). Keep practice spanning several collections in [problem-sets](problem-sets/).
 - Edit the collection files. The older Markdown paths are indexes, and the older C++ and JSON paths are compatibility copies. Run `python scripts/sync_legacy_files.py` after changing a file with an old copy, then stage both paths. CI verifies these copies and preserves the pre-move public files and Markdown anchors.
 - Keep the five existing PDF URLs at the repository root. Keep new source files in their collection.
 
 ## Correct and rebuild slide decks
 
-The original authoring files for the archived decks were not published in this repository. Each session or camp activity has a `slides.json` manifest with the editable replacements for its corrected pages. [Published PDFs are the baseline](https://github.com/yongwhan/competitive-learning/tree/f8cb56bc258a587640076c062b550e5005bc562d). They supply the other pages and the original pagination. A full Git clone includes that baseline. For a shallow clone, fetch it with `git fetch origin f8cb56bc258a587640076c062b550e5005bc562d`.
+Each collection has a complete editable Markdown manuscript named `deck.md`. Edit the text or the individual SVG diagrams in its `figures/` directory. The original authoring files were not in the repository. The five manuscripts are reconstructions of the published slides, with chart descriptions, editable text in place of statement screenshots, and individual figure assets. The old `slides.json` files preserve the archived replacement recipes and legacy downloads.
 
-1. Edit `slides.json` in the deck's collection directory. When the slide uses a block from its local `examples/` directory, edit that example and rerun its tests. To correct another archived page, add its one-based page number and a title plus blocks of text or code to that deck's manifest. The [DP workshop manifest](training-camps/mexico-2026/dynamic-programming/slides.json) shows how to insert snippets from the tested tree-diameter example. Use a code block's optional `font_size` to fit a longer snippet without changing the page count.
-2. Run `python -m pip install -r scripts/requirements-slides.txt`, then `python scripts/build_slides.py`. The script regenerates the PDFs at their existing paths.
-3. Render and review the changed pages. With Poppler installed, for example:
+1. Start each slide with a Markdown `#` heading. Separate slides with `<!-- slide -->` on its own line. Use true lists and tables for structured material.
+2. Use Markdown image alt text that conveys the figure's instructional meaning. Add a nearby text explanation when a short description cannot carry all the information. Photographs are replaceable image assets. Code snippets pulled from a lesson's `examples/` directory use a `<!-- snippet {...} -->` directive.
+3. From the repository root, rebuild and verify the tagged PDFs:
 
    ```sh
-   pdftoppm -f 28 -l 28 -png -r 110 \
-     'Fall 2026 SHP_ Introduction to Algorithms_ Session 1.pdf' /tmp/shp-page
+   docker build --platform linux/amd64 -t competitive-learning-slides -f scripts/slides.Dockerfile .
+   docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+     -v "$PWD:/repo" competitive-learning-slides scripts/build_slides.py
+   docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+     -v "$PWD:/repo" competitive-learning-slides scripts/check_accessible_slides.py
    ```
 
-4. Update the text companion as needed, then record the correction in [the corrections log](CORRECTIONS.md). Commit the PDF together with the replacement source, any updated example, and any refreshed compatibility copies.
+4. Review the rendered pages and the spoken order implied by the PDF tags. Check that every diagram's alt text matches the figure. The verification job compares PDF structure-tree text and figure alternatives with the source on every slide and runs veraPDF's PDF/UA-1 validation. It also checks the pre-rebuild bookmarks and page links.
+5. Commit the manuscript, any changed figure or example, and the rebuilt PDF at its published path. Record teaching corrections in [the corrections log](CORRECTIONS.md).
 
-If an author supplies the editable original slides, record their location and export command here before changing the source workflow.
+The renderer needs no Git history to build the PDFs. To check compatibility with the previously published decks, pass `--preserve-from 0807d38c44e5d66f0ba436d44bde619d293867da` to the verifier from a clone containing that commit. For general link regressions on the old repository paths, use `scripts/check_links.py --preserve-from` with the same commit.
