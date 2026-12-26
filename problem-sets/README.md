@@ -4,6 +4,8 @@ Try the judge task before revealing its hint or consulting the reference. For ea
 
 ## Session 1: Complexity and basic I/O
 
+If Codeforces shows a browser challenge or asks you to sign in, use [signed-out Session 1 practice](#signed-out-session-1-practice).
+
 | Order | Task | Focus | Reference |
 | --- | --- | --- | --- |
 | Warm-up | [CSES 1068 · Weird Algorithm](https://cses.fi/problemset/task/1068) | Trace a loop and use a type large enough for intermediate values | [Session 1 notes](../courses/science-honors-program/fall-2026/session-01/) |
@@ -20,6 +22,16 @@ Try the judge task before revealing its hint or consulting the reference. For ea
 </details>
 
 For another boundary exercise, try [Codeforces 71A · Way Too Long Words](https://codeforces.com/problemset/problem/71/A) and compare with the [archived solution](https://github.com/yongwhan/competitive-programming-solutions/blob/main/codeforces/71A.cpp).
+
+### Signed-out Session 1 practice
+
+The CSES statements below are public while signed out. You can work through the examples and test your programs locally. Sign in to CSES to submit to its judge.
+
+| Order | Task | Focus |
+| --- | --- | --- |
+| Warm-up | [CSES 1068 · Weird Algorithm](https://cses.fi/problemset/task/1068) | Trace a loop and allow for large intermediate values. |
+| Core | [CSES 1083 · Missing Number](https://cses.fi/problemset/task/1083) | Read the numbers in one pass and justify the integer type used for the sum. |
+| Stretch | [CSES 1618 · Trailing Zeros](https://cses.fi/problemset/task/1618) | Count factors of five without computing the factorial. Test a multiple of 25. |
 
 ## Session 2: Containers and traversal
 
