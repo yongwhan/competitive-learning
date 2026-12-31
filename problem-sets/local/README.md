@@ -7,7 +7,7 @@ c++ -std=c++17 solution.cpp -o my-solution
 python3 scripts/check_practice.py increments ./my-solution
 ```
 
-On Windows, pass the path to your compiled `.exe`. Each test starts the executable with a fresh stdin. The checker compares output tokens, so spaces and newlines may differ. A passing sample suite is a starting point for additional tests.
+On Windows, pass the path to your compiled `.exe`. Each test starts the executable with a fresh stdin. Print plain UTF-8 text. The checker compares output tokens, so spaces and newlines may differ. A passing sample suite is a starting point for additional tests.
 
 ## Session 1 · Positive increments
 

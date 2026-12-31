@@ -2,6 +2,16 @@
 
 Use the [latest teaching release](https://github.com/yongwhan/competitive-learning/releases/latest) when sharing a fixed edition with a class. The tag identifies the teaching notes, code, and five PDFs in the same snapshot. Use the main branch for the latest corrections.
 
+## Version 1.3.0
+
+- All twelve Contest 4 skills have local exercises. The SHP complete-search and graph exercises now include cases for integer overflow and reversed edge endpoints.
+- The four dynamic programming workshop references run through the learner checker in CI. The workshop includes a printable handout and a facilitator guide.
+- The queens and tree-diameter lessons use original inputs. WeasyPrint 70.0 rebuilds all five tagged PDFs, and the [reuse guide](RIGHTS.md) links the published judge terms.
+
+## Version 1.2.0
+
+The [v1.2.0 edition](https://github.com/yongwhan/competitive-learning/releases/tag/v1.2.0) introduced the offline checker, the complete-search-to-DP bridge, runnable workshop references, and Contest 4 upsolving hints. It added MSVC and Python 3.13 verification and pinned the Debian renderer packages.
+
 ## Version 1.1.0
 
 - SHP and Training Camp México now have editable, tagged slide decks, text companions, self-study exercises, and answer keys.
