@@ -25,7 +25,7 @@ With four vertices and edges `0 2` and `1 3`, the answer is `2`. The order of en
 
 Read a count from 1 through 18, a target, and that many nonnegative weights. Print the number of index subsets whose weights add up to the target. An empty subset qualifies when the target is zero. Equal weights at different positions are distinct choices. The weights and target are at most 10⁹.
 
-For weights `1 1 2` and target `2`, the answer is `2`. Use slug `boxes`. [Input/output fixtures](boxes.json)
+For weights `1 1 2` and target `2`, the answer is `2`. The full subset can weigh 18 × 10⁹, so use a signed 64-bit integer for the running sum. The checker includes a target of zero where the empty subset is the only match and the full subset weighs exactly 2³². Use slug `boxes`. [Input/output fixtures](boxes.json)
 
 ## Dynamic programming · Four workshop blocks
 
