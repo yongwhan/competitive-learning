@@ -42,12 +42,12 @@ The input is B in base ten. For each matching number, print N and N², both in b
 
 # Palindromic Squares · Sample
 
-The input is `10`. The first matching lines are:
+For this course example, use base `7`. The first matching lines are below.
 
 ```
 1 1
 2 4
-3 9
+4 22
 11 121
 ```
 

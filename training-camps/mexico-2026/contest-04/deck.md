@@ -39,13 +39,15 @@ Only a3 is missing. The three Fibonacci equalities require, respectively:
 
 Choose the most frequent candidate. Each equality forces exactly one candidate, so the maximum frequency is also the best score.
 
-Example: [1, 1, ?, 3, 5] gives 2 for all three candidates and score 3. Time and memory: O(1).
+For [2, 5, ?, 12, 20], the three candidates are 7, 7, and 8. Choosing 7 satisfies two equations. Time and memory are both O(1).
+
+[Original problem: Codeforces 2060A](https://codeforces.com/problemset/problem/2060/A)
 
 <!-- slide -->
 
 # B. Game of Mathletes
 
-The minimax score equals the maximum number of disjoint pairs with sum k. For [1, 2, 2, 3] and k = 4, pair 1 with 3 and 2 with 2.
+The minimax score equals the maximum number of disjoint pairs with sum k. For [2, 4, 4, 5, 7, 9] and k = 9, pair 2 with 7 and one 4 with 5.
 
 If Alice picks x and k − x remains, Bob takes that complement. Otherwise, Bob can take another unpaired value: the count of unpaired values before Alice's pick was even.
 
@@ -53,11 +55,13 @@ Sort and use two pointers. Take both endpoints when they sum to k, advance the l
 
 Time O(n log n), with O(1) memory beyond the sort's memory.
 
+[Original problem: Codeforces 2060C](https://codeforces.com/problemset/problem/2060/C)
+
 <!-- slide -->
 
 # C. Prefix Min and Suffix Max
 
-Mark a[i] if it is a prefix minimum or a suffix maximum. For [1, 3, 5, 4, 7, 2], the answer is 100011.
+Mark a[i] if it is a prefix minimum or a suffix maximum. For [5, 2, 6, 1, 8, 3, 7, 4], the answer is 11011011.
 
 If neither test passes, a smaller value remains to its left and a larger value to its right while a[i] survives. A prefix operation reaching it then takes a smaller value, and a suffix operation reaching it takes a larger value.
 
@@ -73,9 +77,11 @@ Two linear scans suffice. Time O(n) and O(n) space for the answer.
 
 A transfer between i − 1 and i + 1 preserves each parity class's sum. Compute the two parity sums and counts. Each mean must be an integer, and the two means must agree.
 
-For [3, 2, 1] with one-based indexing, the odd mean is (3 + 1)/2 = 2 and the even mean is 2/1 = 2, so equalization is possible.
+For [6, 3, 1, 3, 2] with one-based indexing, the odd mean is (6 + 1 + 2)/3 = 3 and the even mean is (3 + 3)/2 = 3. Equalization is possible.
 
 Same-parity positions form paths under the allowed transfers. Each path can redistribute its total to its common nonnegative mean. Time O(n) and auxiliary memory O(1).
+
+[Original problem: Codeforces 2050B](https://codeforces.com/problemset/problem/2050/B)
 
 <!-- slide -->
 
@@ -99,7 +105,9 @@ Let S be the sum of all values. Removing a[i] and a[j] leaves a sum in [x, y] pr
 
 Sort the array. For each i, count j > i with a[j] in [S − y − a[i], S − x − a[i]] using lower_bound and upper_bound. The restriction j > i counts each pair once.
 
-With S = 19 and target [9, 11], the two copies each of the pairs 3 + 6 and 4 + 6 qualify. Use 64-bit sums and counts. Time O(n log n).
+For [2, 5, 5, 8] and target [7, 9], require a removed pair sum in [11, 13]. Either copy of 5 can pair with 8, giving two pairs. Use 64-bit sums and counts. Time O(n log n).
+
+[Original problem: Codeforces 2051D](https://codeforces.com/problemset/problem/2051/D)
 
 <!-- slide -->
 
@@ -135,7 +143,9 @@ A snowflake has a center, x intermediate vertices, and xy leaves. The center and
 
 If q vertices have degree greater than one and L are leaves, use x = q − 1 and y = L/x. This still works when the center and intermediate degrees coincide.
 
-For q = 4 and L = 6, the parameters are x = 3 and y = 2. Counting degrees takes O(n + m) time and O(n) memory.
+For q = 5 and L = 12, the parameters are x = 4 and y = 3. Both kinds of nonleaf vertex have degree 4. Counting degrees takes O(n + m) time and O(n) memory.
+
+[Original problem: Codeforces 1829F](https://codeforces.com/problemset/problem/1829/F)
 
 <!-- slide -->
 
@@ -146,11 +156,13 @@ Choose zero as the common row and column sum. Keep running row and column sums. 
 At the last cell, the remaining row and column sums agree. Negate either to finish.
 
 ```
-Grid before: [0 0 0; 0 1 0], path RRD
-Grid after:  [0 -1 1; 0 1 -1]
+Grid before: [0 0; 2 0; 3 0], path RDD
+Grid after:  [-5 5; 2 -2; 3 -3]
 ```
 
 Time O(nm) to read and output the grid. Auxiliary memory O(n + m).
+
+[Original problem: Codeforces 2055C](https://codeforces.com/problemset/problem/2055/C)
 
 <!-- slide -->
 
