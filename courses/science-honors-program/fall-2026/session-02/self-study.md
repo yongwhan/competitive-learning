@@ -60,4 +60,4 @@ Use this input:
 
 ## Check your work
 
-Check the [answer key](answers.md#independent-tasks) for both orders, all seven distances, and the component count. In your code review, look for the discovery mark at queue insertion and a shared visited array across the component searches. Try the [Session 2 judge problems](../../../../problem-sets/#session-2-containers-and-traversal) after both checks pass.
+Check the [answer key](answers.md#independent-tasks) for both orders, all seven distances, and the component count. In your code review, look for the discovery mark at queue insertion and a shared visited array across the component searches. Before moving on, solve [First reachable group](../../../../problem-sets/local/#session-2--first-reachable-group) without a judge account. Explain why reversing every edge in the input leaves the answer unchanged and why marking a vertex when you enqueue it bounds the queue work. Run the local checker. Try the [Session 2 judge problems](../../../../problem-sets/#session-2-containers-and-traversal) after both checks pass.

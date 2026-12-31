@@ -19,7 +19,7 @@ Try count `5` followed by `3 -2 0 4 -9`. The answer is `7`. The fixture suite al
 
 Read a positive vertex count and an edge count, followed by undirected edges between zero-based vertices. Print the number of vertices reachable from vertex 0, including vertex 0. The graph may have up to 200,000 vertices and edges.
 
-With four vertices and edges `0 2` and `1 3`, the answer is `2`. Use slug `reachable`. [Input/output fixtures](reachable.json)
+With four vertices and edges `0 2` and `1 3`, the answer is `2`. The order of endpoints does not matter. With three vertices and lines `1 0` and `2 1`, the answer is `3`. If your program prints `1` on this case, trace which neighbors it stored for vertex 0. Use slug `reachable`. [Input/output fixtures](reachable.json)
 
 ## Session 3 · Two boxes
 
