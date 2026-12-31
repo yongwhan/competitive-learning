@@ -87,22 +87,22 @@ The input consists of eight rows with eight characters each. A period denotes a 
 
 # Chessboard and Queens · Sample
 
-Four squares are reserved, counted from one. In row 3 it is column 3. In row 6 they are columns 6 and 7. In row 7 it is column 4.
+This course example reserves four squares. Using one-based indices, reserve columns 2 and 6 in row 2, column 5 in row 4, and column 3 in row 8.
 
 ```
+........
+.*...*..
+........
+....*...
+........
 ........
 ........
 ..*.....
-........
-........
-.....**.
-...*....
-........
 ```
 
-Expected output: `65`.
+Expected output: `47`.
 
-[CSES 1624: original sample](https://cses.fi/problemset/task/1624)
+[CSES 1624: judge sample](https://cses.fi/problemset/task/1624)
 
 <!-- slide -->
 
@@ -146,7 +146,7 @@ There are 8! permutations, each with at most 28 pairwise diagonal checks.
 
 A board with no reserved squares has 92 arrangements. A board with a fully reserved row has none.
 
-Run the program on the judge's sample board, which has reserved squares. The expected count is 65.
+Run the program on the course board from slide 12. It has 47 arrangements. Adding a reservation can only remove arrangements.
 
 [CSES 1624: judge statement and sample](https://cses.fi/problemset/task/1624)
 

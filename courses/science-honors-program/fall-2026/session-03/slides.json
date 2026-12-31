@@ -58,7 +58,7 @@
       "title": "Queens: test the search",
       "blocks": [
         "A board with no reserved squares has 92 arrangements. A board with a fully reserved row has none.",
-        "Run the program on the judge's sample board, which has reserved squares. The expected count is 65.",
+        "Run the program on the course board from slide 12. It has 47 arrangements. Adding a reservation can only remove arrangements.",
         {
           "text": "CSES 1624: judge statement and sample",
           "url": "https://cses.fi/problemset/task/1624"

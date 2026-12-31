@@ -16,7 +16,7 @@ For B = 10, the first matches are `1 1`, `2 4`, `3 9`, and `11 121`. Base 20 req
 
 Each legal arrangement uses every row and column once. Generate permutations of the eight columns, with the i-th column specifying the queen in row i. Reject a permutation if any queen is on a reserved square or if a pair of queens has the same absolute row and column difference.
 
-There are 8! candidates and at most 28 pairwise checks per candidate. Test the [standalone example](examples/chessboard_and_queens.cpp) on eight rows of `........` for 92 arrangements, and on a board with a fully reserved row for zero. The [CSES statement](https://cses.fi/problemset/task/1624) includes a partially reserved sample board.
+There are 8! candidates and at most 28 pairwise checks per candidate. Test the [standalone example](examples/chessboard_and_queens.cpp) on eight rows of `........` for 92 arrangements and on a board with a fully reserved row for zero. The [course board on slide 12](../../../../Fall%202026%20SHP_%20Introduction%20to%20Algorithms_%20Session%203.pdf#page=12) has 47 arrangements. The [CSES statement](https://cses.fi/problemset/task/1624) has a different sample.
 
 ## Maximum Multiple Sum · Slides 19–22
 
