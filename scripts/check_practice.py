@@ -11,11 +11,18 @@ import sys
 FIXTURES = Path(__file__).resolve().parents[1] / "problem-sets" / "local"
 
 
+def load_cases(exercise):
+    return json.loads((FIXTURES / f"{exercise}.json").read_text(encoding="utf-8"))
+
+
 def check(cases, executable):
     for number, case in enumerate(cases, start=1):
         try:
             result = subprocess.run([str(executable)], input=case["input"],
-                                    capture_output=True, text=True, timeout=5)
+                                    capture_output=True, encoding="utf-8", timeout=5)
+        except UnicodeDecodeError:
+            print(f"Case {number}: program output is not valid UTF-8 text.", file=sys.stderr)
+            return 1
         except (OSError, subprocess.TimeoutExpired) as error:
             print(f"Case {number}: {error}", file=sys.stderr)
             return 1
@@ -29,13 +36,11 @@ def check(cases, executable):
 
 
 def main():
-    fixtures = {path.stem: path for path in FIXTURES.glob("*.json")}
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("exercise", choices=sorted(fixtures))
+    parser.add_argument("exercise", choices=sorted(path.stem for path in FIXTURES.glob("*.json")))
     parser.add_argument("executable", type=Path)
     args = parser.parse_args()
-    cases = json.loads(fixtures[args.exercise].read_text(encoding="utf-8"))
-    return check(cases, args.executable.resolve())
+    return check(load_cases(args.exercise), args.executable.resolve())
 
 
 if __name__ == "__main__":

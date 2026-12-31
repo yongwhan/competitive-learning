@@ -8,12 +8,19 @@ import shlex
 import subprocess
 from tempfile import TemporaryDirectory
 
+from check_practice import check, load_cases
 from contest_cases import contest_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTIONS = (ROOT / "courses", ROOT / "training-camps")
 SHP = Path("courses/science-honors-program/fall-2026")
 DP_EXAMPLES = Path("training-camps/mexico-2026/dynamic-programming/examples")
+PRACTICE = {
+    DP_EXAMPLES / "matrix_fibonacci.cpp": "dp-sequence",
+    DP_EXAMPLES / "tree_diameter.cpp": "dp-tree",
+    DP_EXAMPLES / "palindromic_substrings.cpp": "dp-palindromes",
+    DP_EXAMPLES / "cutting_sticks.cpp": "dp-stick",
+}
 
 
 def shp_example(session, filename):
@@ -149,6 +156,8 @@ def main():
         raise SystemExit("Missing test cases for: " + ", ".join(map(str, sorted(missing))))
     if stale := CASES.keys() - sources:
         raise SystemExit("Test cases point to missing examples: " + ", ".join(map(str, sorted(stale))))
+    if stale := PRACTICE.keys() - sources:
+        raise SystemExit("Practice fixtures point to missing examples: " + ", ".join(map(str, sorted(stale))))
     compiler = shlex.split(os.getenv("CXX", "cl" if os.name == "nt" else "c++"))
     msvc = Path(compiler[0]).stem.lower() == "cl"
     with TemporaryDirectory() as directory:
@@ -171,6 +180,9 @@ def main():
                         f"{source}, case {number}, input starts with {stdin[:80]!r}: "
                         f"expected {expected!r}, got {result.stdout!r}"
                     )
+            if exercise := PRACTICE.get(source):
+                if check(load_cases(exercise), executable):
+                    raise SystemExit(f"{source} failed the {exercise} learner fixtures")
     print(f"Passed {sum(map(len, CASES.values()))} cases across {len(CASES)} C++17 examples.")
 
 
