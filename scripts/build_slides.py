@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 from markdown_it import MarkdownIt
 from pydyf import Array, String
@@ -123,17 +124,24 @@ def build_html(source, manifest, metadata, pages, rendered):
 
 
 class DeckAssets(URLFetcher):
-    """Only fetch local figures from the current collection."""
+    """Only load SVG figures from the current collection."""
 
     def __init__(self, directory):
         super().__init__(allowed_protocols=("file",))
-        self.directory = directory.resolve()
+        self.directory = directory.resolve() / "figures"
 
     def fetch(self, url, headers=None):
         parsed = urlsplit(url)
         path = Path(unquote(parsed.path)).resolve()
-        if parsed.scheme != "file" or parsed.netloc or not path.is_relative_to(self.directory):
-            raise ValueError(f"Slide asset must be local to its collection: {url}")
+        if (parsed.scheme != "file" or parsed.netloc
+                or not path.is_relative_to(self.directory) or path.suffix.lower() != ".svg"):
+            raise ValueError("Slide assets must be SVG figures from the current collection")
+        try:
+            svg = ElementTree.parse(path).getroot()
+        except ElementTree.ParseError as error:
+            raise ValueError("Slide figure must contain valid SVG") from error
+        if svg.tag != "{http://www.w3.org/2000/svg}svg":
+            raise ValueError("Slide figure must contain valid SVG")
         return super().fetch(url, headers)
 
 
