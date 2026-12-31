@@ -60,6 +60,6 @@ Enter count `1` followed by n = `8`. The program prints the maximizing divisor, 
 
 Use the [answer key](answers.md#independent-tasks). Give yourself full credit if you can justify candidate coverage, show the exact check for a palindrome or diagonal conflict, and get the exact outputs for the base-two prefix, both board cases, and both small multiple-sum cases.
 
-For follow-up practice, start with the [signed-out complete-search warm-up](../../../../problem-sets/#signed-out-session-3-warm-up), then try the [Session 3 judge ladder](../../../../problem-sets/#session-3-complete-search).
+For follow-up practice, solve [Two boxes](../../../../problem-sets/local/#session-3--two-boxes) using one bit per input position. Before you run the checker, explain why each subset has exactly one mask, why mask zero matters when the target is zero, and which integer type can hold the largest subset sum. Use the [signed-out complete-search warm-up](../../../../problem-sets/#signed-out-session-3-warm-up), then try the [Session 3 judge ladder](../../../../problem-sets/#session-3-complete-search).
 
 Continue with the [recursion and memoization bridge](../dp-bridge.md) before the camp DP workshop.
