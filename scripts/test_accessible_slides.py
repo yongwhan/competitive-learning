@@ -9,14 +9,16 @@ from pypdf import PdfReader
 from pypdf.generic import ArrayObject
 from weasyprint import HTML
 
-from build_slides import render_slides, stabilize_table_headers, tag_code_listings
+from build_slides import DeckAssets, render_slides, stabilize_table_headers, tag_code_listings
 from check_accessible_slides import ExpectedOrder, compact, pdf_reading_order
 
 
 class AccessibleSlidesTest(unittest.TestCase):
     def test_pdf_tags_preserve_actual_text_and_figure_position(self):
         with TemporaryDirectory() as directory:
-            asset = Path(directory) / "figure.svg"
+            figures = Path(directory) / "figures"
+            figures.mkdir()
+            asset = figures / "figure.svg"
             asset.write_text(
                 '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="30">'
                 '<rect width="60" height="20" fill="#333"/></svg>',
@@ -24,16 +26,35 @@ class AccessibleSlidesTest(unittest.TestCase):
             )
             fragment = (
                 '<h1>Sample Ω</h1><p>Before <em>diagram</em>.</p>'
-                '<p><img src="figure.svg" alt="A dark rectangle."></p>'
+                '<p><img src="figures/figure.svg" alt="A dark rectangle."></p>'
                 '<ol><li>After the diagram.</li><li>Second item.</li></ol>'
             )
             html = f'<!doctype html><html lang="en"><title>Test</title><body>{fragment}</body></html>'
-            pdf = PdfReader(BytesIO(HTML(string=html, base_url=directory).write_pdf(pdf_variant="pdf/ua-1")))
+            document = HTML(string=html, base_url=Path(directory).as_uri() + "/",
+                            url_fetcher=DeckAssets(Path(directory)))
+            pdf = PdfReader(BytesIO(document.write_pdf(pdf_variant="pdf/ua-1")))
         text, figures, headings = pdf_reading_order(pdf)
         expected = ExpectedOrder(fragment)
         self.assertEqual(compact("".join(text[0])), compact("".join(expected.items)))
         self.assertEqual(figures, [1])
         self.assertEqual(headings, [["/H1"]])
+
+    def test_deck_fetcher_requires_a_local_svg_figure(self):
+        with TemporaryDirectory() as directory:
+            collection = Path(directory)
+            figures = collection / "figures"
+            figures.mkdir()
+            wrong_format = figures / "figure.svg"
+            wrong_format.write_text("<document/>", encoding="utf-8")
+            invalid_xml = figures / "invalid.svg"
+            invalid_xml.write_text("Not XML", encoding="utf-8")
+            fetcher = DeckAssets(collection)
+            for path in (collection / "other.svg", figures / "notes.txt"):
+                with self.assertRaisesRegex(ValueError, "current collection"):
+                    fetcher.fetch(path.as_uri())
+            for path in (wrong_format, invalid_xml):
+                with self.assertRaisesRegex(ValueError, "valid SVG"):
+                    fetcher.fetch(path.as_uri())
 
     def test_table_header_associations_are_reproducible(self):
         html = ('<!doctype html><html lang="en"><title>Table</title>'
