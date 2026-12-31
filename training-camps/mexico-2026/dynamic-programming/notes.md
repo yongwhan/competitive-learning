@@ -30,10 +30,10 @@ From this activity directory:
 
 ```sh
 c++ -std=c++17 -O2 -Wall -Wextra examples/tree_diameter.cpp -o tree_diameter
-printf '5\n1 2\n1 3\n3 4\n3 5\n' | ./tree_diameter
+printf '8\n1 2\n2 3\n3 4\n4 5\n2 6\n6 7\n6 8\n' | ./tree_diameter
 ```
 
-The sample prints `3`. A single vertex prints `0`. The example check also generates the chain `1–2–…–200000` and requires `199999`. The program uses O(n) time and O(n) auxiliary space for the parent, order, and height arrays. When combining children, compare the new leg with the best earlier leg before updating the best, so both legs come from different branches.
+The example prints `5`. A longest path is `5–4–3–2–6–7`. It never visits vertex `1`, so the height from the chosen root is insufficient. A single vertex prints `0`. The example check also generates the chain `1–2–…–200000` and requires `199999`. The program uses O(n) time and O(n) auxiliary space for the parent, order, and height arrays. When combining children, compare the new leg with the best earlier leg before updating the best, so both legs come from different branches.
 
 ## Interval DP · Slides 24–32
 
